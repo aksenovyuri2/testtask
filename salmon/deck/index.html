@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salmon — Head of Growth test · Deck</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Onest,Inter,Arial,sans-serif;color:#231F20;background:#F5F7F9}
+header{height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#fff;border-bottom:1px solid #e6e8eb}
+header a{color:#231F20;text-decoration:none;font-weight:600}header .sp{flex:1}
+.btn{border:1px solid #d9dce1;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:#231F20;text-decoration:none}
+.btn.red{background:#F04C54;border-color:#F04C54;color:#fff}
+.wrap{display:flex;height:calc(100% - 56px)}
+nav{width:300px;overflow:auto;background:#fff;border-right:1px solid #e6e8eb;padding:12px 0;font-size:13.5px}
+nav h4{margin:14px 18px 6px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8f98}
+nav a{display:flex;gap:8px;padding:5px 18px;color:#231F20;text-decoration:none;line-height:1.3}
+nav a span{color:#8a8f98;min-width:22px;text-align:right}nav a.on{background:#FDEEED;color:#c3343c;font-weight:600}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;min-width:0}
+.stage{width:100%;max-width:calc((100vh - 150px)*16/9);aspect-ratio:16/9;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.08)}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px}
+.all{display:none;flex:1;overflow:auto;padding:24px}
+.all .it{max-width:1100px;margin:0 auto 22px}.all .it .stage{max-width:none}.all .it div.n{font-size:13px;color:#8a8f98;margin:0 0 6px 4px}
+body.grid main{display:none}body.grid .all{display:block}
+@media(max-width:900px){nav{display:none}}
+</style></head><body>
+<header><a href="../index.html">← Salmon · Head of Growth test</a><span class="sp"></span>
+<button class="btn" id="mode">All slides</button><a class="btn red" href="../files/salmon_deck_en.pdf" target="_blank">PDF</a></header>
+<div class="wrap"><nav id="nav"></nav>
+<main><div class="stage"><iframe id="fr" title="slide"></iframe></div>
+<div class="ctl"><button class="btn" id="prev">←</button><span id="cnt"></span><button class="btn" id="next">→</button></div></main>
+<div class="all" id="all"></div></div>
+<script>
+var MAP={"slides": {"1": ["vstavki", 1], "2": ["vstavki", 2], "3": ["vstavki", 9], "4": ["z1_rezyume", 1], "5": ["z1_vopros1", 1], "6": ["z1_vopros1", 2], "7": ["z1_vopros2", 2], "8": ["z1_vopros3", 2], "9": ["z1_vopros3", 4], "10": ["z1_vopros1", 3], "11": ["z1_vopros1", 4], "12": ["z1_vopros1", 5], "13": ["z1_vopros1", 6], "14": ["z1_vopros2", 1], "15": ["z1_vopros2", 3], "16": ["z1_vopros3", 1], "17": ["z1_vopros3", 3], "18": ["vstavki", 3], "19": ["z2_rezyume", 1], "20": ["z2_vopros1", 1], "21": ["z2_vopros1", 2], "22": ["z2_vopros2", 3], "23": ["z2_vopros2", 4], "24": ["z2_vopros2", 5], "25": ["z2_vopros2", 6], "26": ["z2_vopros3", 1], "27": ["z2_vopros3", 2], "28": ["z2_vopros3", 4], "29": ["z2_vopros1", 3], "30": ["z2_vopros2", 1], "31": ["z2_vopros2", 2], "32": ["z2_vopros3", 3], "33": ["z2_vopros3", 5], "34": ["z2_vopros3", 6], "35": ["z2_vopros3", 7], "36": ["vstavki", 4], "37": ["vstavki", 5], "38": ["z3_vopros1", 2], "39": ["z3_vopros1", 3], "40": ["z3_vopros2", 1], "41": ["z3_vopros3", 1], "42": ["z3_vopros4", 3], "43": ["z3_vopros1", 1], "44": ["z3_vopros2", 2], "45": ["z3_vopros2", 3], "46": ["z3_vopros3", 2], "47": ["z3_vopros3", 3], "48": ["z3_vopros4", 1], "49": ["z3_vopros4", 2], "50": ["vstavki", 6], "51": ["vstavki", 7], "52": ["vstavki", 8]}, "titles": {"1": "Salmon grows when the line pays back", "2": "Contents", "3": "What the data shows and what I assume", "4": "I grow on people banks reject", "5": "Credit moves to phones, banks lag", "6": "The market doesn't cap Salmon's growth", "7": "I target employees and young professionals", "8": "Salmon promises ₱250k, approves ≈₱48k", "9": "I take two mechanics and fix referrals", "10": "Six direct competitors, four of them large", "11": "Salmon wins by skipping proof of income", "12": "≈6M people take first credit yearly", "13": "Each segment gets a competitor mechanic", "14": "The middle class: 14.5M households", "15": "Each persona has a different trigger moment", "16": "Salmon has five of six mechanics", "17": "Pre-approval and referrals bring most volume", "18": "I filter by customer choice and economics", "19": "Fix entry, tap own base, fund payback", "20": "6 of 100 paid installs open a line", "21": "71% of spend lost before and at KYC", "22": "Growth from own base, checkout, referrals", "23": "Budget first, then two tests", "24": "My goal: 8,500 activations this quarter", "25": "25 ideas: most valuable to loss-making", "26": "Two tests: pre-entry loss and own base", "27": "Exp. 1 checks the customer before install", "28": "Exp. 2 offers a line to own base", "29": "86% of spend: risk-adjusted loss-making channels", "30": "First two weeks: I check the data", "31": "I compare ideas in pesos", "32": "Exp. 1 needs 113 days for +15%", "33": "Exp. 2 answers within the quarter", "34": "Decision rules are set before launch", "35": "Click through both tests in the prototype", "36": "No test without a decision rule", "37": "I grow only ASA and test the rest", "38": "ASA is best on cost and quality", "39": "Only ASA pays back in 6 months", "40": "ASA is the best campaign", "41": "I grow only ASA", "42": "Two findings hold at almost any rate", "43": "Channels move more money than the funnel", "44": "Meta Android got 61% more expensive", "45": "Five checks support the ASA finding", "46": "I save ₱233k a month", "47": "Five questions worth ₱354k a month", "48": "Four oddities change decisions", "49": "Nine oddities don’t change the findings", "50": "I switch nothing off fully untested", "51": "Every calculation can be checked via links", "52": "Every screen follows SEC and platform rules"}},SEC=[[1, 2, "Opening"], [3, 3, "Data and assumptions"], [4, 18, "Task 1 \u00b7 Market and audiences"], [19, 36, "Task 2 \u00b7 Funnel and experiments"], [37, 50, "Task 3 \u00b7 Data analysis"], [51, 52, "Appendix"]],N=52,cur=1;
+function src(n){var p=MAP.slides[n];return 'parts/'+p[0]+'.html#'+p[1]}
+var nav=document.getElementById('nav'),h='';
+SEC.forEach(function(s){h+='<h4>'+s[2]+'</h4>';for(var i=s[0];i<=s[1];i++)h+='<a href="#'+i+'" data-n="'+i+'"><span>'+i+'</span>'+(MAP.titles[i]||'')+'</a>'});
+nav.innerHTML=h;
+function go(n){n=Math.max(1,Math.min(N,n));cur=n;var fr=document.getElementById('fr');var s=src(n);
+ var base=s.split('#')[0];if(fr.dataset.base===base){fr.contentWindow.location.hash=s.split('#')[1]}else{fr.src=s;fr.dataset.base=base}
+ document.getElementById('cnt').textContent=n+' / '+N;
+ nav.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',+a.dataset.n===n)});
+ var on=nav.querySelector('a.on');if(on)on.scrollIntoView({block:'nearest'});
+ if(location.hash!=='#'+n)history.replaceState(null,'','#'+n);
+ if(document.body.classList.contains('grid')){var el=document.getElementById('it'+n);if(el)el.scrollIntoView()}}
+document.getElementById('prev').onclick=function(){go(cur-1)};document.getElementById('next').onclick=function(){go(cur+1)};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1));if(n&&n!==cur)go(n)});
+addEventListener('message',function(e){if(e.data&&e.data.go){document.body.classList.remove('grid');document.getElementById('mode').textContent='All slides';go(e.data.go)}});
+var built=false;document.getElementById('mode').onclick=function(){var g=document.body.classList.toggle('grid');this.textContent=g?'One slide':'All slides';
+ if(g&&!built){built=true;var a='';for(var i=1;i<=N;i++)a+='<div class="it" id="it'+i+'"><div class="n">'+i+' · '+(MAP.titles[i]||'')+'</div><div class="stage"><iframe loading="lazy" src="'+src(i)+'" title="slide '+i+'"></iframe></div></div>';document.getElementById('all').innerHTML=a}
+ if(g){var el=document.getElementById('it'+cur);if(el)el.scrollIntoView()}};
+go(parseInt(location.hash.slice(1))||1);
+</script></body></html>

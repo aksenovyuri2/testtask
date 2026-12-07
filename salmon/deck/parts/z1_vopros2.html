@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Task 1, Question 2 — audiences, segments, personas (v2)</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#eee;color:#231F20}
+.s{width:1280px;height:720px;background:#fff;margin:0 auto 24px;padding:40px 56px 34px;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.k{font-size:14px;color:#F04C54;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;font-weight:700;max-width:1160px}
+.sub{font-size:17px;color:#555;margin-top:8px}
+.foot{position:absolute;left:56px;right:56px;bottom:12px;font-size:11.5px;color:#5F6066;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;color:#5F6066;letter-spacing:.03em;font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;vertical-align:bottom}
+td{font-size:14.5px;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.3}
+span.sm{font-size:12.5px;color:#777}
+.grp td{background:#fafafa;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#F04C54;padding:6px 8px}
+.grp.g2 td{color:#8a6200}.grp.g3 td{color:#666}
+.ok{color:#1e7b3c;font-weight:700}.no{color:#5F6066}.half{color:#8a6200;font-weight:700}
+.take{margin-top:auto;margin-bottom:18px;background:#231F20;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.4}
+.take b{color:#FF8A8F}
+.two{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:18px}
+.crit h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-bottom:7px;font-size:14px}
+.bar .l{width:170px}
+.bar .b{height:16px;background:#F04C54;border-radius:3px;margin-right:6px}
+.bar .b.g{background:#999}
+.note{font-size:12.5px;color:#777;margin:4px 0 14px}
+td.good{background:#e9f6ed}td.bad{background:#fdeceb}
+.cmp td{font-size:13px;padding:4px 6px;line-height:1.25}
+.cmp td:first-child{font-weight:600}
+.jt td{font-size:12.5px;padding:5px 6px}
+.jt td.blk{color:#b8392f}
+.jt td:first-child{font-weight:700;width:150px}
+.own td{background:#F5F7F9;color:#444}
+.t1 td{font-size:13px;padding:3px 8px;line-height:1.25}
+.t1 .grp td{padding:4px 8px;font-size:11.5px}
+.t1 span.sm{font-size:11.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.kpi{background:#F5F7F9;border-radius:14px;padding:14px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:#231F20;line-height:1.1}
+.kpi .v small{font-size:16px;color:#777;font-weight:600}
+.kpi .t{font-size:14.5px;margin-top:6px;line-height:1.3}
+.kpi .src{font-size:11.5px;color:#5F6066;margin-top:6px}
+.kpi.red{background:#fdeeed}.kpi.green{background:#e9f6ed}
+.fun{margin-top:16px}
+.fr{display:grid;grid-template-columns:330px 1fr 300px;gap:14px;align-items:center;margin-bottom:9px}
+.fr .lab{font-size:14.5px;font-weight:600;line-height:1.25}
+.fr .lab span{display:block;font-weight:400;font-size:12px;color:#777}
+.fr .barw{height:34px;background:#f3f3f4;border-radius:6px;position:relative}
+.fr .bb{height:34px;border-radius:6px;background:#F04C54;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
+.fr .bb.grey{background:#9a9a9a}.fr .bb.dark{background:#231F20}
+.fr .basis{font-size:12px;color:#666;line-height:1.3}
+.tac td{font-size:12.5px;padding:5px 6px}
+.tac td:first-child{font-weight:700;width:140px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.st.plan{background:#e3f4e8;color:#1e7b3c}.st.back{background:#fff4d6;color:#8a6200}.st.msg{background:#eee;color:#555}
+
+.sc td{font-size:12.5px;padding:5px 6px;vertical-align:top}
+.sc td:first-child{font-weight:700;width:175px}
+.dot{color:#F04C54;letter-spacing:1px;font-size:13px}
+.pri{display:inline-block;font-weight:700;font-size:12px;border-radius:12px;padding:2px 8px;background:#F04C54;color:#fff}
+.pri.p2{background:#f08a82}.pri.p3{background:#bbb}
+.no td{color:#5F6066;font-size:12px;padding:3px 6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.card{border-radius:14px;padding:14px 16px;background:#F5F7F9;font-size:12.5px;line-height:1.35}
+.card.c1{background:#fdeeed}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .who{color:#555;margin-bottom:8px;font-size:12.5px}
+.card dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px}
+.card dt{color:#5F6066;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding-top:1px}
+.card dd{margin:0}
+.card .why{margin-top:10px;padding-top:8px;border-top:1px solid #ddd;font-weight:600}
+
+.seg td{font-size:12px;padding:4px 5px;vertical-align:top;line-height:1.25}
+.seg td:first-child{font-weight:700;width:150px}
+.seg th{font-size:10.5px;padding:4px 5px}
+.chan td{font-size:14px;padding:6px 8px;text-align:right}
+.chan td:first-child{text-align:left;font-weight:600}
+.chan th{text-align:right}.chan th:first-child{text-align:left}
+.hl td{background:#e9f6ed}.lo td{background:#fdeceb}
+
+/* v4: основной поток */
+.s .foot{font-size:12.5px}
+.sg4{margin-top:30px}
+.sg4 th{font-size:14px}
+.sg4 td{font-size:18px;padding:18px 10px;line-height:1.35;vertical-align:top}
+.sg4 td:first-child{font-weight:700}
+.sg4 td .sm2{font-weight:400}
+.sg4 td .sm2{display:block;font-size:15px;color:#666;font-weight:400;margin-top:2px}
+.sg4 .pri{font-size:14px;margin-right:6px;vertical-align:2px}
+/* резерв */
+.rz span.sm{font-size:13px}
+.rz td{font-size:14px}
+.rz th{font-size:12.5px}
+.rz .foot{font-size:12px}
+.rz .kpi .src{font-size:13px}
+.rz .card{font-size:13px}
+.rz .card .who{font-size:13px}
+.rz .card dt{font-size:12px}
+<style>.sg4{margin-top:14px!important}.sg4 td{padding:10px 10px!important}
+/* сегменты v2 */
+.sg5 td{font-size:12.3px;padding:6px 7px;vertical-align:top;line-height:1.3}
+.sg5 th{font-size:10.5px;padding:5px 7px}
+.sg5 td:first-child{font-weight:700}
+.sg5 .sm2{display:block;font-weight:400;color:#5F6066;font-size:11.5px;margin-top:2px}
+.sg5 .src{display:block;color:#8A8C93;font-size:10.8px;margin-top:3px}
+.prs{font-size:13.5px;color:#444;margin-top:6px;line-height:1.35}
+</style><link rel="stylesheet" href="../assets/brand.css"><style>html,body{margin:0!important;background:#fff!important;overflow:hidden}.s{margin:0!important;transform-origin:0 0}</style>
+<script>
+(function(){function show(){var k=parseInt((location.hash||'#1').slice(1))||1;var ss=document.querySelectorAll('.s');
+ss.forEach(function(s,i){s.style.display=(i==k-1)?'':'none'});var s=ss[k-1];if(!s)return;
+var sc=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='scale('+sc+')';}
+addEventListener('hashchange',show);addEventListener('resize',show);addEventListener('DOMContentLoaded',show);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+var m=h.match(/^https:\/\/slide\.invalid\/(\d+)/);if(m){e.preventDefault();parent.postMessage({go:+m[1]},'*');return;}
+if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener';}});})();
+</script></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg5g" x1="0" x2="1"><stop offset="0" stop-color="#F04C54"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+<symbol id="mk5" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="url(#lg5g)"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="url(#lg5g)" opacity=".85"/></symbol>
+<symbol id="mk5w" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="#fff"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="#fff" opacity=".8"/></symbol></defs></svg>
+
+<section class="s rz "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 1 · DETAILS · WHO THE MIDDLE CLASS IS</div>
+<h1>The middle class: 14.5M households</h1>
+<div class="sub">PIDS measures income per person: 2 to 12 poverty lines. ₱ below are for a family of 5 (poverty line ≈₱13.9k per family a month, 2023)</div>
+<table style="margin-top:12px">
+<tr><th style="width:150px">Tier</th><th style="width:170px">Monthly income, family of 5</th><th style="width:170px">Households</th><th>Who they are in practice</th><th style="width:240px">Role for the line</th></tr>
+<tr><td><b>Lower middle</b></td><td>₱27.7–55.5k</td><td><b>≈9.8M</b> (33%)</td><td>Two earners near the average wage (₱21.5k) — retail, office, service</td><td><span class="pri">Core</span> short before payday, will pay interest</td></tr>
+<tr><td><b>Middle middle</b></td><td>₱55.5–97.1k</td><td><b>≈3.6M</b> (12%)</td><td>One earner in IT-BPM / ICT (avg ₱43.7k), and the second also works</td><td><span class="pri">Core</span> lower risk, spend more</td></tr>
+<tr><td><b>Upper middle</b></td><td>₱97.1–166.5k</td><td>≈1.2M (4%)</td><td>Managers, business owners; many have a card</td><td><span class="pri p3">On hold</span> repay within grace: no interest, Salmon earns almost nothing. First fix monetization: paid installment on big purchases, a subscription with a higher limit</td></tr>
+</table>
+<div class="kpis">
+ <div class="kpi"><div class="v">₱21.5k</div><div class="t">national average wage — below the middle-class floor for a single-earner family</div><div class="src"><a href="https://www.bworldonline.com/labor-and-management/2025/11/28/715107/phl-monthly-full-time-wage-averages-p21544/">PSA OWS 2024</a> · B</div></div>
+ <div class="kpi red"><div class="v">≈70%</div><div class="t">of private-sector wages are paid in cash — banks don't see these people and won't issue a card</div><div class="src"><a href="https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2021/2021FISToplineReport.pdf">BSP FIS 2021</a> · B, outdated</div></div>
+ <div class="kpi"><div class="v">₱5.5k</div><div class="t">middle-class floor per person a month; the ceiling is ₱33.3k. A professional on ₱35k living alone is already above the middle class</div><div class="src"><a href="https://pidswebs.pids.gov.ph/CDN/document/pidsdps2601.pdf">PIDS</a>, per person · A</div></div>
+</div>
+<div class="foot"><a href="https://pidswebs.pids.gov.ph/CDN/document/pidsdps2601.pdf">PIDS DP 2026-01</a> (2023 data, not adjusted to 2026 prices). Persona tier (slide 15) is by family income. 29.67M households — PSA. Wages — <a href="https://www.bworldonline.com/labor-and-management/2025/11/28/715107/phl-monthly-full-time-wage-averages-p21544/">PSA OWS 2024</a>. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Segments”.</div>
+</section>
+
+<section class="s "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 1 · QUESTION 2 · SEGMENTS AND PRIORITY</div>
+<h1>I target employees and young professionals</h1>
+<div class="prs">A persona is a composite of a typical client in the segment. Mylene is a sales clerk, Jerome a call-center agent, Paolo a young developer; details — slide 15.</div>
+<table class="sg5" style="margin-top:8px">
+<tr><th style="width:190px">Segment · persona</th><th>Who they are</th><th style="width:250px">How many · estimate basis</th><th style="width:190px">Why they need a line</th><th style="width:220px">Where to reach them</th></tr>
+<tr><td><span class="pri">1</span>Private-sector employees<span class="sm2">persona Mylene, 30, mall sales clerk</span></td><td>Employed in retail, offices, services. Two earners per family, family income ₱28–55k a month (lower middle). Often paid in cash, so no credit history with banks</td><td>≈24.7M private-sector employees = 31.7M employees × 78% (PSA LFS, Sep 2026 · B). In the middle class ≈12M = 24.7M × 49% middle-class families (PIDS) — my estimate</td><td>Short before payday; buy gadgets in installments without borrowing from family</td><td>In gadget stores and malls where they already use installment; among Salmon installment clients; they keep money in GCash</td></tr>
+<tr><td><span class="pri">1</span>IT-BPM workers — core of segment 1<span class="sm2">persona Jerome, 26, call-center agent</span></td><td>Work in outsourcing and call centers, often night shifts. Stable income, ₱20–45k a month, salary paid to a card, but no credit history yet</td><td>1.89M IT-BPM workers (IBPAP via Maya/PLDT, 2026 · A)</td><td>Make it to payday, buy during sales</td><td>Near BPO offices in Cebu, Metro Manila, Davao; in employee communities; via the employer</td></tr>
+<tr><td><span class="pri p2">2</span>Young professionals 25–34<span class="sm2">persona Paolo, 28, junior developer</span></td><td>Early career, income ₱35–55k a month, middle middle family. Want a first card, but banks refuse without credit history</td><td>≈20.2M people aged 25–34 (PSA projection, JILPT 2026 report · B). In the middle class ≈10M = 20.2M × 49% (PIDS) — my estimate</td><td>Get a first limit that grows with payments</td><td>Search for a credit card or “loan app” in the app store themselves; compare Atome and banks</td></tr>
+<tr class="own"><td><span class="pri p3">0</span>Own installment base<span class="sm2">not new clients</span></td><td>Already bought on Salmon installment at a partner store; no line</td><td>≈0.45M = 10,000+ stores × 3–6 loans a month × 12 — my assumption; I will ask Salmon for the base size</td><td>Move from one installment to a line for all purchases</td><td>Already in Salmon CRM: app, SMS</td></tr>
+</table>
+<div class="foot">Segments overlap, do not add them up. 49% is the share of middle-class families (<a href="https://pidswebs.pids.gov.ph/CDN/document/pidsdps2601.pdf">PIDS DP 2026-01</a>, 2023 data), applied to people: an estimate. Whom I don't target — slide 18. Income tiers — slide 14. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Segments”.</div>
+</section>
+
+<section class="s rz "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 1 · DETAILS · PERSONAS</div>
+<h1>Each persona has a different trigger moment</h1>
+<div class="cards">
+ <div class="card c1"><h2>Mylene, 30</h2><div class="who">Mall sales clerk, Cavite · family ≈₱40k · lower middle · <b>segment 1</b></div>
+ <dl><dt>Income</dt><dd>≈₱20k in cash</dd>
+ <dt>Goal</dt><dd>Buy gadgets in installments without borrowing from family</dd>
+ <dt>Now</dt><dd>Home Credit installment, owes her sister</dd>
+ <dt>Where to find</dt><dd>Partner store, Salmon ambassador, Facebook</dd>
+ <dt>Fear</dt><dd>“Will I drown in debt?”</dd></dl>
+ <div class="why">Largest segment; she runs the family budget</div></div>
+ <div class="card"><h2>Jerome, 26</h2><div class="who">BPO agent, Cebu · family ≈₱50k · lower middle · <b>segment 1, IT-BPM core</b></div>
+ <dl><dt>Income</dt><dd>≈₱32k (agents ₱20–45k)</dd>
+ <dt>Goal</dt><dd>Make it to payday and buy at the 12.12 sale</dd>
+ <dt>Now</dt><dd>GCredit maxed out, earned wage access</dd>
+ <dt>Where to find</dt><dd>Facebook BPO interests; employer later</dd>
+ <dt>Fear</dt><dd>“Is it a scam? Will they call my contacts?”</dd></dl>
+ <div class="why">Stable income; Maya and Tonik already compete for him</div></div>
+ <div class="card"><h2>Paolo, 28</h2><div class="who">Junior developer, Quezon City · family ≈₱65k · middle middle · <b>segment 2</b></div>
+ <dl><dt>Income</dt><dd>≈₱42k (estimate ₱35–55k)</dd>
+ <dt>Goal</dt><dd>Get a first credit limit that grows</dd>
+ <dt>Now</dt><dd>Bank refused, no history; eyeing Atome</dd>
+ <dt>Where to find</dt><dd>App Store (ASA); Exp. 1 doesn't cover him</dd>
+ <dt>Fear</dt><dd>“Will I get approved with no history?”</dd></dl>
+ <div class="why">Those who search for credit in the App Store spend 2.5× more</div></div>
+</div>
+<div class="take">I reach Mylene and Jerome via stores, the base and Exp. 1, Paolo via App Store search. I don't test micro-business this quarter</div>
+<div class="foot">Income is my estimate within the data corridor; I did no interviews. Tier is by income of a family of 5 (<a href="https://pidswebs.pids.gov.ph/CDN/document/pidsdps2601.pdf">PIDS</a>, slide 14). Wages — <a href="https://www.bworldonline.com/labor-and-management/2025/11/28/715107/phl-monthly-full-time-wage-averages-p21544/">PSA OWS 2024</a> (B), Bossjob, Indeed, JobStreet (C); women's role — <a href="https://corporate.homecredit.ph/press-releases/future-focus">Home Credit</a> (B). <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Segments”.</div>
+</section>
+</body></html>

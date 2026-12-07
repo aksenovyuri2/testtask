@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Task 1, Question 3 — acquisition mechanics</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#eee;color:#231F20}
+.s{width:1280px;height:720px;background:#fff;margin:0 auto 24px;padding:40px 56px 34px;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.k{font-size:14px;color:#F04C54;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;font-weight:700;max-width:1160px}
+.sub{font-size:17px;color:#555;margin-top:8px}
+.foot{position:absolute;left:56px;right:56px;bottom:12px;font-size:11.5px;color:#5F6066;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;color:#5F6066;letter-spacing:.03em;font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;vertical-align:bottom}
+td{font-size:14.5px;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.3}
+span.sm{font-size:12.5px;color:#777}
+.grp td{background:#fafafa;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#F04C54;padding:6px 8px}
+.grp.g2 td{color:#8a6200}.grp.g3 td{color:#666}
+.ok{color:#1e7b3c;font-weight:700}.no{color:#5F6066}.half{color:#8a6200;font-weight:700}
+.take{margin-top:auto;margin-bottom:18px;background:#231F20;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.4}
+.take b{color:#FF8A8F}
+.two{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:18px}
+.crit h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-bottom:7px;font-size:14px}
+.bar .l{width:170px}
+.bar .b{height:16px;background:#F04C54;border-radius:3px;margin-right:6px}
+.bar .b.g{background:#999}
+.note{font-size:12.5px;color:#777;margin:4px 0 14px}
+td.good{background:#e9f6ed}td.bad{background:#fdeceb}
+.cmp td{font-size:13px;padding:4px 6px;line-height:1.25}
+.cmp td:first-child{font-weight:600}
+.jt td{font-size:12.5px;padding:5px 6px}
+.jt td.blk{color:#b8392f}
+.jt td:first-child{font-weight:700;width:150px}
+.own td{background:#F5F7F9;color:#444}
+.t1 td{font-size:13px;padding:3px 8px;line-height:1.25}
+.t1 .grp td{padding:4px 8px;font-size:11.5px}
+.t1 span.sm{font-size:11.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.kpi{background:#F5F7F9;border-radius:14px;padding:14px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:#231F20;line-height:1.1}
+.kpi .v small{font-size:16px;color:#777;font-weight:600}
+.kpi .t{font-size:14.5px;margin-top:6px;line-height:1.3}
+.kpi .src{font-size:11.5px;color:#5F6066;margin-top:6px}
+.kpi.red{background:#fdeeed}.kpi.green{background:#e9f6ed}
+.fun{margin-top:16px}
+.fr{display:grid;grid-template-columns:330px 1fr 300px;gap:14px;align-items:center;margin-bottom:9px}
+.fr .lab{font-size:14.5px;font-weight:600;line-height:1.25}
+.fr .lab span{display:block;font-weight:400;font-size:12px;color:#777}
+.fr .barw{height:34px;background:#f3f3f4;border-radius:6px;position:relative}
+.fr .bb{height:34px;border-radius:6px;background:#F04C54;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
+.fr .bb.grey{background:#9a9a9a}.fr .bb.dark{background:#231F20}
+.fr .basis{font-size:12px;color:#666;line-height:1.3}
+.tac td{font-size:12.5px;padding:5px 6px}
+.tac td:first-child{font-weight:700;width:140px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.st.plan{background:#e3f4e8;color:#1e7b3c}.st.back{background:#fff4d6;color:#8a6200}.st.msg{background:#eee;color:#555}
+
+.sc td{font-size:12.5px;padding:5px 6px;vertical-align:top}
+.sc td:first-child{font-weight:700;width:175px}
+.dot{color:#F04C54;letter-spacing:1px;font-size:13px}
+.pri{display:inline-block;font-weight:700;font-size:12px;border-radius:12px;padding:2px 8px;background:#F04C54;color:#fff}
+.pri.p2{background:#f08a82}.pri.p3{background:#bbb}
+.no td{color:#5F6066;font-size:12px;padding:3px 6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.card{border-radius:14px;padding:14px 16px;background:#F5F7F9;font-size:12.5px;line-height:1.35}
+.card.c1{background:#fdeeed}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .who{color:#555;margin-bottom:8px;font-size:12.5px}
+.card dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px}
+.card dt{color:#5F6066;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding-top:1px}
+.card dd{margin:0}
+.card .why{margin-top:10px;padding-top:8px;border-top:1px solid #ddd;font-weight:600}
+
+.seg td{font-size:12px;padding:4px 5px;vertical-align:top;line-height:1.25}
+.seg td:first-child{font-weight:700;width:150px}
+.seg th{font-size:10.5px;padding:4px 5px}
+.chan td{font-size:14px;padding:6px 8px;text-align:right}
+.chan td:first-child{text-align:left;font-weight:600}
+.chan th{text-align:right}.chan th:first-child{text-align:left}
+.hl td{background:#e9f6ed}.lo td{background:#fdeceb}
+.adg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin-top:10px}
+.ad{display:flex;gap:10px;align-items:flex-start;background:#F5F7F9;border-radius:10px;padding:7px}
+.ad img{width:180px;height:183px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #ddd;background:#fff}
+.ad .cap{font-size:12.5px;line-height:1.3}
+.ad .cap b{display:block;font-size:14px}
+.ad .cap span{display:block;font-size:11px;font-weight:700;color:#F04C54;text-transform:uppercase;letter-spacing:.03em;margin:2px 0 4px}
+
+/* v4: основной поток */
+.s .foot{font-size:12.5px}
+.ad3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.a3{background:#F5F7F9;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+.a3 .who{font-size:14px;font-weight:700;color:#F04C54;text-transform:uppercase;letter-spacing:.03em}
+.a3 .q{font-size:20px;font-weight:700;line-height:1.25;margin:6px 0 12px;min-height:50px}
+.a3 img{width:100%;height:232px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #ddd;background:#fff}
+.a3 .c{font-size:16px;line-height:1.35;margin-top:10px}
+.a3.us{background:#fdeeed}
+.tk4{margin-top:30px}
+.tk4 th{font-size:14px}
+.tk4 td{font-size:18px;padding:22px 10px;line-height:1.35}
+.tk4 td:first-child{font-weight:700}
+.tk4 td .sm2{display:block;font-size:15px;color:#666;font-weight:400;margin-top:2px}
+.tk4 .st{font-size:14px;padding:3px 10px}
+/* резерв */
+.rz .sc td{font-size:13px}
+.rz span.sm{font-size:13px}
+.rz th{font-size:12.5px}
+.rz .foot{font-size:12px}
+
+/* что беру v2 */
+.tk5 td{font-size:12.6px;padding:7px 7px;vertical-align:top;line-height:1.3}
+.tk5 th{font-size:10.5px;padding:5px 7px}
+.tk5 td:first-child{font-weight:700}
+.tk5 .sm2{display:block;font-weight:400;color:#5F6066;font-size:11.5px;margin-top:2px}
+.tk5 a{color:#F04C54;font-weight:700;text-decoration:none}
+</style><link rel="stylesheet" href="../assets/brand.css"><style>html,body{margin:0!important;background:#fff!important;overflow:hidden}.s{margin:0!important;transform-origin:0 0}</style>
+<script>
+(function(){function show(){var k=parseInt((location.hash||'#1').slice(1))||1;var ss=document.querySelectorAll('.s');
+ss.forEach(function(s,i){s.style.display=(i==k-1)?'':'none'});var s=ss[k-1];if(!s)return;
+var sc=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='scale('+sc+')';}
+addEventListener('hashchange',show);addEventListener('resize',show);addEventListener('DOMContentLoaded',show);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+var m=h.match(/^https:\/\/slide\.invalid\/(\d+)/);if(m){e.preventDefault();parent.postMessage({go:+m[1]},'*');return;}
+if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener';}});})();
+</script></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg5g" x1="0" x2="1"><stop offset="0" stop-color="#F04C54"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+<symbol id="mk5" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="url(#lg5g)"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="url(#lg5g)" opacity=".85"/></symbol>
+<symbol id="mk5w" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="#fff"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="#fff" opacity=".8"/></symbol></defs></svg>
+<section class="s rz r2big"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 1 · DETAILS · COMPETITOR MECHANICS</div>
+<h1>Salmon has five of six mechanics</h1>
+<table class="sc" style="margin-top:14px">
+<tr><th style="width:250px">Mechanic</th><th style="width:190px">Who</th><th>How it looks and at what scale</th><th style="width:270px">Salmon today</th></tr>
+<tr><td>1. In-store sales staff</td><td>Home Credit, Skyro</td><td>Home Credit: 18,000 stores, ≈5,000 smartphones a day</td><td>Ambassadors; ₱100 to sales staff per approval</td></tr>
+<tr><td>2. In-app pre-approval</td><td>GCash (GScore), Maya</td><td>GCash: 7.8M active borrowers out of 42.1M MAU (≈19%)</td><td>Line offer to the installment base</td></tr>
+<tr><td>3. Partner merchant and QR</td><td>Atome × Jollibee, Skyro</td><td>Atome: 1,300+ Jollibee restaurants; first card for 80% of holders</td><td>QR Ph and AUB prepaid card</td></tr>
+<tr><td>4. Bring a Friend</td><td>Tala, Maya, Atome</td><td>Tala: ₱200 + ₱100 after the first loan repaid on time</td><td>13% of activations; after Aug 10 approval 43% → 19%</td></tr>
+<tr><td>5. 0% promo and cashback</td><td>GGives, BillEase, Skyro</td><td>GGives: 0% for 2 months from ₱1,500; Skyro: cashback up to 30%</td><td>0.5% cashback, raffle, campaign with Sam YG (TV host and influencer)</td></tr>
+<tr><td>6. Via the employer</td><td>Tendo (Tonik)</td><td>180+ companies, Concentrix since 2025; results not disclosed</td><td><b>None</b></td></tr>
+<tr class="own"><td>Also seen</td><td>CPA, TikTok, Cashalo</td><td>Pay per application; creators (on TikTok, loans only from BSP licensees)</td><td>Has affiliates and TikTok; both negative risk-adjusted</td></tr>
+</table>
+<div class="take" style="padding:11px 18px;margin-bottom:30px">Competitors <b>offer credit at the moment of purchase or in their own app</b>, not via cold ads. They don't disclose conversion, so I test mechanics on Salmon data (slide 17)</div>
+<div class="foot">Sources (A–D scale, slide 51): <a href="https://corporate.homecredit.ph/press-releases/future-focus">Home Credit</a> · B; <a href="https://technode.global/2026/11/19/skyrocredit-partner-checkouts-philippines/">Skyro</a> · D; Globe, Q3 2026 · A; <a href="https://technode.global/2026/11/19/skyrocredit-partner-checkouts-philippines/">TechNode</a>, M-Interactive · B; terms on websites · A; <a href="https://new.gcash.com/app/ggives/promos">GGives</a> · A; <a href="https://billease.ph/faq/credit-line/">BillEase</a> · D; Daily Tribune May 2025 · B; <a href="https://ads.tiktok.com/help/article/tiktok-ads-policy-financial-services">TikTok Ads Policy</a> · A. “Salmon today” — <a href="https://salmon.ph">salmon.ph</a> and press. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Mechanics”.</div>
+</section>
+
+<section class="s "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 1 · QUESTION 3 · HOW IT LOOKS IN ADS</div>
+<h1>Salmon promises ₱250k, approves ≈₱48k</h1>
+<div class="ad3">
+<div class="a3"><div class="who">Tala · fear of rejection</div><div class="q">“Up to ₱25,000, even with no credit history”</div><img src="reklama/tala.png"><div class="c">Answers fear of rejection (28%). My version — <b>Exp. 1</b> “check if you qualify”</div></div>
+<div class="a3"><div class="who">Maya · simple KYC</div><div class="q">“Verified in minutes, no physical ID”</div><img src="reklama/maya.png"><div class="c">Form, selfie, confirmation. My version — KYC via National ID, <b>in the backlog</b></div></div>
+<div class="a3 us"><div class="who">Salmon · for comparison</div><div class="q">“Limit up to ₱250,000, 0% for up to 2 months”</div><img src="reklama/salmon.png"><div class="c">Avg approved limit ≈₱48k; no lender or regulator line. In my ads I show <b>a typical limit and the lender line</b> (SEC requires it)</div></div>
+</div>
+<div style="margin-top:10px;font-size:15px"><a href="https://docs.google.com/document/d/1OOJrqrgo7VAwV95c4I51ENIZepPTjL_qV5M-kVUta4E/edit" style="color:#F04C54;font-weight:700;text-decoration:none">27 middle-class creatives across 9 messages — Doc ›</a> <span style="color:#777">Home Credit, Skyro, Atome, GCash, partner stores</span></div>
+<div class="foot"><a href="https://www.facebook.com/ads/library/">Meta Ad Library</a>, PH, active ads as of Dec 6, 2026. Grouped by message — <a href="https://docs.google.com/document/d/1OOJrqrgo7VAwV95c4I51ENIZepPTjL_qV5M-kVUta4E/edit">Doc “Competitor creatives for the middle class”</a>; <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Ads”. Fear of rejection — <a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4651729-ph-cpi-prt.pdf">TransUnion</a> <a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4467950-ph-cps-q2-26-rpr.pdf">Consumer Pulse, Q2 2026</a>.</div>
+</section>
+
+<section class="s rz r2big"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 1 · DETAILS · HOW WELL IT WORKS</div>
+<h1>Pre-approval and referrals bring most volume</h1>
+<div class="sub">Source for each mechanic: <b>1) Salmon data</b>, <b>2) a study or A/B test</b>, <b>3) competitor scale</b></div>
+<table class="sc" style="margin-top:12px">
+<tr><th style="width:230px">Mechanic · evidence</th><th>What the data says</th><th style="width:150px">Client quality</th><th style="width:130px">Client cost</th><th style="width:230px">Verdict</th></tr>
+<tr><td>Bring a Friend <span class="sm">· strong</span></td><td><b>Salmon:</b> 13% of activations; after Aug 10 approval 43% → 19%, ≈330 clients a month. <b>Study:</b> referred clients are worth 16% more</td><td>appr. 43%*, FPD 3.5%</td><td>bonuses not in data</td><td>Free volume, but low line value (₱116 over 6 mo.): I fix it for volume</td></tr>
+<tr><td>Pre-approval <span class="sm">· medium</span></td><td><b>Benchmark:</b> “check if you qualify” converts <span style="white-space:nowrap">4–6%</span>, pre-approved — <span style="white-space:nowrap">15–20%</span></td><td>filters out weak ones</td><td>near zero</td><td class="good">Works if there is traffic and data</td></tr>
+<tr><td>KYC via National ID <span class="sm">· medium</span></td><td><b>Analog:</b> BPI got ≈ +30% new clients after the switch</td><td>same</td><td>lowers CAC</td><td class="good">Works; needs eVerify (state ID check)</td></tr>
+<tr><td>In-store sales staff <span class="sm">· weak</span></td><td><b>Scale:</b> Home Credit, 18,000 points; no one discloses conversion</td><td>no data</td><td>no data</td><td>Scale proven, economics not</td></tr>
+<tr><td>Via the employer <span class="sm">· weak</span></td><td><b>Scale:</b> Tendo, 180+ companies; conversion not disclosed</td><td>salary visible</td><td>no data</td><td>Promising for IT-BPM, slow to set up</td></tr>
+<tr><td>0% promo and cashback <span class="sm">· weak</span></td><td><b>A/B Stripe:</b> up to +14% merchant revenue; not measured for the lender</td><td>bonus hunters</td><td>direct cost</td><td class="bad">Not proven</td></tr>
+<tr><td>CPA affiliates <span class="sm">· strong</span></td><td><b>Salmon:</b> worst limit (₱25k); 41% active in month 5</td><td>appr. 30%, FPD 4.2%</td><td>₱880</td><td class="bad">Negative risk-adjusted: I cut it in half</td></tr>
+<tr><td>TikTok and creators <span class="sm">· strong</span></td><td><b>Salmon:</b> worst quality; in PH only BSP licensees may advertise loans</td><td>appr. 28%, FPD 7.3%</td><td>₱477</td><td class="bad">Hold; testing incrementality; checking platform rules</td></tr>
+</table>
+<div class="foot">Evidence strength: strong — own data or a study, medium — an analog, weak — an assumption. Mar–Jul. * After Aug 10 — 19%. Schmitt, Skiera, Van den Bulte, J. of Marketing, 2011. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T1 Effectiveness”, “Channel quality”.</div>
+</section>
+
+<section class="s "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 1 · QUESTION 3 · WHAT I TAKE FOR SALMON</div>
+<h1>I take two mechanics and fix referrals</h1>
+<table class="tk5" style="margin-top:14px">
+<tr><th style="width:200px">Mechanic · borrowed from</th><th style="width:170px">For whom</th><th>Primary business metric</th><th>Proxy metric</th><th>Cost metric</th><th style="width:150px">See</th></tr>
+<tr><td>Check if you qualify<span class="sm2">GCash, banks</span></td><td>Employees and IT-BPM on Android</td><td>Activated lines per click (now 2.5%)</td><td>Approvals per click</td><td>Spend per activation, group B vs A</td><td><span class="st plan">Exp. 1</span><br><a href="https://slide.invalid/27">plan ›</a> · <a href="https://drive.google.com/file/d/1qTwAV6MbSU2bfBAATpIgvXxtYODynRXE">prototype ›</a></td></tr>
+<tr><td>Line offer to the own base<span class="sm2">Home Credit</span></td><td>Salmon installment clients</td><td>Lines opened per client in 30 days</td><td>Clicks and applications from the offer</td><td>Lift vs 10% holdout</td><td><span class="st plan">Exp. 2</span><br><a href="https://slide.invalid/28">plan ›</a></td></tr>
+<tr><td>Bring a Friend: fix<span class="sm2">Tala</span></td><td>All clients</td><td>Referred activations a month</td><td>Referred approval: 43% → 19% after Aug 10</td><td>Bonus and FPD (missed first payment) per activation</td><td><span class="st back">after review</span><br><a href="https://slide.invalid/48">oddities ›</a></td></tr>
+<tr><td>Stores and employers<span class="sm2">Home Credit, Tendo</span></td><td>Employees and IT-BPM</td><td>Activations per store and per company a month</td><td>Applications per store</td><td>Store cost per activation</td><td><span class="st back">after answers</span><br><a href="https://slide.invalid/22">backlog ›</a></td></tr>
+</table>
+<div class="foot">KYC via National ID (BPI) is in the backlog. Links “plan”, “oddities” and “backlog” go to deck slides, “prototype” to a clickable prototype of both experiments. Referral loss is an estimate; the window after Aug 10 is immature. What I don't take — slide 18. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Effectiveness”.</div>
+</section>
+
+</body></html>

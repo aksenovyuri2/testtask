@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Task 1, Question 1 — competitors and new audience sources (v2)</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#eee;color:#231F20}
+.s{width:1280px;height:720px;background:#fff;margin:0 auto 24px;padding:40px 56px 34px;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.k{font-size:14px;color:#F04C54;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;font-weight:700;max-width:1160px}
+.sub{font-size:17px;color:#555;margin-top:8px}
+.foot{position:absolute;left:56px;right:56px;bottom:12px;font-size:11.5px;color:#5F6066;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;color:#5F6066;letter-spacing:.03em;font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;vertical-align:bottom}
+td{font-size:14.5px;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.3}
+span.sm{font-size:12.5px;color:#777}
+.grp td{background:#fafafa;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#F04C54;padding:6px 8px}
+.grp.g2 td{color:#8a6200}.grp.g3 td{color:#666}
+.ok{color:#1e7b3c;font-weight:700}.no{color:#5F6066}.half{color:#8a6200;font-weight:700}
+.take{margin-top:auto;margin-bottom:18px;background:#231F20;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.4}
+.take b{color:#FF8A8F}
+.two{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:18px}
+.crit h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-bottom:7px;font-size:14px}
+.bar .l{width:170px}
+.bar .b{height:16px;background:#F04C54;border-radius:3px;margin-right:6px}
+.bar .b.g{background:#999}
+.note{font-size:12.5px;color:#777;margin:4px 0 14px}
+td.good{background:#e9f6ed}td.bad{background:#fdeceb}
+.cmp td{font-size:13px;padding:3px 5px;line-height:1.2}
+.cmp td:first-child{font-weight:600}
+.jt td{font-size:12.5px;padding:5px 6px}
+.jt td.blk{color:#b8392f}
+.jt td:first-child{font-weight:700;width:150px}
+.own td{background:#F5F7F9;color:#444}
+.t1 td{font-size:13px;padding:3px 8px;line-height:1.25}
+.t1 .grp td{padding:4px 8px;font-size:11.5px}
+.t1 span.sm{font-size:11.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.kpi{background:#F5F7F9;border-radius:14px;padding:14px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:#231F20;line-height:1.1}
+.kpi .v small{font-size:16px;color:#777;font-weight:600}
+.kpi .t{font-size:14.5px;margin-top:6px;line-height:1.3}
+.kpi .src{font-size:11.5px;color:#5F6066;margin-top:6px}
+.kpi.red{background:#fdeeed}.kpi.green{background:#e9f6ed}
+.fun{margin-top:16px}
+.fr{display:grid;grid-template-columns:330px 1fr 300px;gap:14px;align-items:center;margin-bottom:9px}
+.fr .lab{font-size:14.5px;font-weight:600;line-height:1.25}
+.fr .lab span{display:block;font-weight:400;font-size:12px;color:#777}
+.fr .barw{height:34px;background:#f3f3f4;border-radius:6px;position:relative}
+.fr .bb{height:34px;border-radius:6px;background:#F04C54;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
+.fr .bb.grey{background:#9a9a9a}.fr .bb.dark{background:#231F20}
+.fr .basis{font-size:12px;color:#666;line-height:1.3}
+.tac td{font-size:12.5px;padding:5px 6px}
+.tac td:first-child{font-weight:700;width:140px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.st.plan{background:#e3f4e8;color:#1e7b3c}.st.back{background:#fff4d6;color:#8a6200}.st.msg{background:#eee;color:#555}
+
+/* v4: основной поток */
+.k4{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 24px;margin-top:30px}
+.k4 .kpi{padding:24px 28px;min-height:184px}
+.k4 .kpi .v{font-size:46px}
+.k4 .kpi .t{font-size:19px;line-height:1.35;margin-top:10px}
+.k4 .kpi .src{font-size:13px}
+.s .foot{font-size:12.5px}
+.fun4{margin-top:34px}
+.fun4 .fr{grid-template-columns:330px 1fr 290px;margin-bottom:28px}
+.fun4 .fr .lab{font-size:17px}
+.fun4 .fr .lab span{font-size:14px}
+.fun4 .fr .barw,.fun4 .fr .bb{height:46px}
+.fun4 .fr .bb{font-size:17px}
+.fun4 .fr .val{position:absolute;top:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.fun4 .fr .basis{font-size:14px}
+/* резерв */
+.rz .t1 td{font-size:13px}.rz .t1 span.sm,.rz span.sm{font-size:13px}
+.rz .t1 .grp td{font-size:13px}
+.rz .note{font-size:13px}
+.rz .jt td,.rz .tac td{font-size:13px}
+.rz .st{font-size:13px}
+.rz th{font-size:12.5px}
+.rz .foot{font-size:12px}
+
+/* состояние рынка v2 */
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mc{background:#F5F7F9;border-radius:16px;padding:13px 18px 11px;font-size:13.5px;line-height:1.36}
+.mc h3{font-size:12.5px;color:#F04C54;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.mc .v{font-size:24px;font-weight:700;line-height:1.1;margin-bottom:5px;color:#231F20}
+.mc .v small{font-size:13.5px;font-weight:600;color:#5F6066}
+.mc p{margin-bottom:3px}
+.mc .src{font-size:11px;color:#8A8C93;margin-top:5px}
+.mc .so{font-weight:700;color:#231F20}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
+.bk b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.bk .pl b{color:#1E7B3C}.bk .mn b{color:#B8392F}
+.bk ul{margin:0 0 0 15px;padding:0}.bk li{margin-bottom:2px}
+</style><link rel="stylesheet" href="../assets/brand.css"><style>html,body{margin:0!important;background:#fff!important;overflow:hidden}.s{margin:0!important;transform-origin:0 0}</style>
+<script>
+(function(){function show(){var k=parseInt((location.hash||'#1').slice(1))||1;var ss=document.querySelectorAll('.s');
+ss.forEach(function(s,i){s.style.display=(i==k-1)?'':'none'});var s=ss[k-1];if(!s)return;
+var sc=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='scale('+sc+')';}
+addEventListener('hashchange',show);addEventListener('resize',show);addEventListener('DOMContentLoaded',show);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+var m=h.match(/^https:\/\/slide\.invalid\/(\d+)/);if(m){e.preventDefault();parent.postMessage({go:+m[1]},'*');return;}
+if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener';}});})();
+</script></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg5g" x1="0" x2="1"><stop offset="0" stop-color="#F04C54"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+<symbol id="mk5" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="url(#lg5g)"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="url(#lg5g)" opacity=".85"/></symbol>
+<symbol id="mk5w" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="#fff"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="#fff" opacity=".8"/></symbol></defs></svg>
+
+
+<!-- SLIDE 0a: MARKET STATE -->
+<section class="s "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 1 · QUESTION 1 · MARKET STATE</div>
+<h1>Credit moves to phones, banks lag</h1>
+<div class="mk">
+<div class="mc"><h3>Market stage: mass entry into credit</h3>
+<div class="v">×3.3 <small>active small loans and BNPL in 2.5 years; fintechs issue 92.5%</small></div>
+<p>95.5% of new deals are a person's first credit. The average ticket fell from ₱13,500 to ₱3,700. Only ≈3% of adults have a credit card: the market is not saturated.</p>
+<p class="so">More newcomers means more risk: fintech delinquency is 12.9%.</p>
+<div class="src"><a href="https://bworldonline.com/banking-finance/2026/11/24/796379/consumer-npls-rise-as-fintechs-disburse-more-small-ticket-loans/">CIBI</a> on CIC data, Dec 2023 → Jun 2026 · B; <a href="https://microdata.worldbank.org/catalog/7965">Findex 2024</a> · A</div></div>
+<div class="mc"><h3>Tech: the client is already on the phone</h3>
+<div class="v">93% <small>use at least one fintech product</small></div>
+<p>81% have a wallet, 52% a digital bank. QR Ph payments grew 14× in 2025; GCash has 42M monthly users.</p>
+<p class="so">Fast applications and phone KYC win, and payment data cuts risk: GCash delinquency is 4.8%.</p>
+<div class="src"><a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4651729-ph-cpi-prt.pdf">TransUnion CPI 2026</a> · B; <a href="https://newsbytes.ph/wp-content/uploads/2026/08/2025_Report_on_E-payments_Measurement.pdf">BSP, QR Ph 2025</a> · A; <a href="https://insiderph.com/gcash-wallet-data-fueled-43-loan-surge-kept-defaults-in-check">Mynt report</a> Sep 2026 · B</div></div>
+<div class="mc"><h3>Traditional: family, sari-sari store, pawnshop</h3>
+<div class="v">49% <small>of adults borrowed from family and friends</small></div>
+<p>40% bought food on credit at a store, 14% of borrowers used “5-6” lenders, ≈16k pawnshops. Family is used less: 45% would borrow there vs 56% a year ago.</p>
+<p class="so">The top competitor by volume, but its share is falling. Salmon takes it with “no awkwardness with family”.</p>
+<div class="src"><a href="https://microdata.worldbank.org/catalog/7965">Findex 2024</a> · A; <a href="https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2021/2021FISToplineReport.pdf">BSP FIS 2021</a> · A; <a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4651729-ph-cpi-prt.pdf">TransUnion CPI 2026</a> · B; <a href="https://www.bsp.gov.ph/Media_And_Research/Financial%20Inclusion%20Dashboard/2023/FIDashboard_1Q2023.pdf">BSP, pawnshops 2023</a> · A</div></div>
+<div class="mc"><h3>Banks: strengths and weaknesses</h3>
+<div class="bk"><div class="pl"><b>Strengths</b><ul><li>Cheap funding and brand trust</li><li>High limits, 15M cards in circulation</li><li>Payroll accounts and income data</li></ul></div>
+<div class="mn"><b>Weaknesses</b><ul><li>Require proof of income and credit history</li><li>Reject 30–40% of applications (estimate)</li><li>Fewer new cards: 3.2M in 2025 vs 3.7M</li></ul></div></div>
+<p class="so" style="margin-top:4px">Banks turn away people with no history and cash wages. That is Salmon's space.</p>
+<div class="src"><a href="https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2025/2025CFISreport.pdf">BSP 2025</a> · A; rejections — <a href="https://calculators.ph/best-banks-credit-cards-philippines-2026/">calculators.ph</a> · D</div></div>
+</div>
+<div class="foot"><a href="https://bworldonline.com/banking-finance/2026/11/24/796379/consumer-npls-rise-as-fintechs-disburse-more-small-ticket-loans/">CIBI</a> (CIC data), <a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4651729-ph-cpi-prt.pdf">TransUnion</a> <a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4467950-ph-cps-q2-26-rpr.pdf">Consumer Pulse 2026</a>, <a href="https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2025/2025CFISreport.pdf">BSP CFIS 2025</a>, <a href="https://microdata.worldbank.org/catalog/7965">World Bank Findex 2024</a>, <a href="https://insiderph.com/gcash-wallet-data-fueled-43-loan-surge-kept-defaults-in-check">Mynt report</a>. Competitors — slide 10; ad rules — slide 52. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Market”.</div>
+</section>
+
+<section class="s "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 1 · QUESTION 1 · MARKET SIZING</div>
+<h1>The market doesn't cap Salmon's growth</h1>
+<div class="fun4 fun">
+ <div class="fr"><div class="lab">Adults 15+<span>everyone who could in theory get credit</span></div><div class="barw"><div class="bb grey" style="width:100%">75.6M</div></div><div class="basis">BSP CFIS 2025 · A</div></div>
+ <div class="fr"><div class="lab">Middle class with no card<span>households, not people</span></div><div class="barw"><div class="bb grey" style="width:18.3%">13.8M</div></div><div class="basis">PIDS (state research institute), PSA (statistics office) + assumption: 95% have no card</div></div>
+ <div class="fr"><div class="lab">First-time borrowers<span>per year: BNPL, loan, card</span></div><div class="barw"><div class="bb" style="width:8%"></div><span class="val" style="left:9%">≈6M</span></div><div class="basis">CIBI bureau · B</div></div>
+ <div class="fr"><div class="lab">New lines and cards per year<span>what Salmon competes for</span></div><div class="barw"><div class="bb" style="width:4.2%"></div><span class="val" style="left:5%">3.2M <span style="font-weight:400;color:#777">(2.7–3.7)</span></span></div><div class="basis">Atome + first bank cards · B</div></div>
+ <div class="fr"><div class="lab">Salmon: lines per year<span>avg Mar–Jul run rate × 12 + own base</span></div><div class="barw"><div class="bb dark" style="width:0.6%"></div><span class="val" style="left:3.6%">≈40k · ≈1.2% of flow (1.0–1.7%)</span></div><div class="basis">Share is overstated: Skyro, Home Credit, BillEase are not in the denominator</div></div>
+</div>
+<div style="font-size:16px;line-height:1.45;margin-top:18px;color:#231F20"><b>Largest new-audience sources:</b> first credit — ≈6M people a year, GCash borrowers — 7.8M, Home Credit installment — ≈1.8M a year (slide 12)</div>
+<div class="take">Growth is capped by <b>line payback</b>: a paid activation costs ₱561. Only ASA pays back risk-adjusted</div>
+<div class="foot">Pools overlap, do not add them up. Calculation — <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Sizing”; economics — base 1.9% revenue on card spend, adjusted for first-payment default risk (slide 39).</div>
+</section>
+
+<section class="s rz r2mid"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 1 · DETAILS · COMPETITORS</div>
+<h1>Six direct competitors, four of them large</h1>
+<div class="sub">I call a competitor direct if the client and the job match; I show channel separately</div>
+<table class="t1" style="margin-top:10px">
+<tr><th style="width:190px">Player</th><th style="width:70px">Client</th><th style="width:70px">Job</th><th style="width:70px">Channel</th><th>Volume (what is measured)</th><th style="width:330px">Why here</th></tr>
+<tr class="grp"><td colspan="6">Direct — same client, same product</td></tr>
+<tr><td><b>Skyro</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7M+ users; 2M in-store loans</td><td>Same model: line in stores and at checkout</td></tr>
+<tr><td><b>Home Credit</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>13M+ clients; 18,000 stores</td><td>Sales staff offer the Qwarta line</td></tr>
+<tr><td><b>BillEase</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="half">½</td><td>1.3M new clients in 2025</td><td>Same 62 interest-free days and own card</td></tr>
+<tr><td><b>Atome Card</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="no">—</td><td>≈4M cards issued; 80% are a first card</td><td>Limit up to ₱200,000 with no income requirement</td></tr>
+<tr><td><b>luvit</b> · <b>Cashalo</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="no">—</td><td>small, just starting</td><td>Lines up to ₱200,000 for young professionals</td></tr>
+<tr class="grp g2"><td colspan="6">Indirect — same client, different product</td></tr>
+<tr><td><b>GCash</b> · <b>Maya</b></td><td class="ok">✓</td><td class="half">½</td><td class="no">—</td><td>7.8M and 3.0M borrowers</td><td>Short loan in the wallet, pricier</td></tr>
+<tr><td><b>SPayLater</b> · <b>LazPayLater</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="no">—</td><td>SPayLater &gt; $1B portfolio</td><td>“Pay later” online and via QR</td></tr>
+<tr><td><b>Loan apps</b></td><td class="ok">✓</td><td class="half">½</td><td class="no">—</td><td>219 platforms in the SEC registry</td><td>Fast cash; pricier and shorter than a line</td></tr>
+<tr><td><b>Digital banks</b></td><td class="ok">✓</td><td class="half">½</td><td class="no">—</td><td>Tonik: ₱6.8B portfolio</td><td>“Build your history” loan via employers</td></tr>
+<tr><td><b>Bank credit card</b></td><td class="half">½</td><td class="ok">✓</td><td class="no">—</td><td>≈3% of adults hold a card (BSP CFIS 2025); many hold several</td><td>Cheaper, but needs proven income</td></tr>
+<tr class="grp g3"><td colspan="6">Adjacent — same need outside fintech</td></tr>
+<tr><td><b>Family and sari-sari</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="no">—</td><td>49% of adults borrowed from family</td><td>No application, but builds no history</td></tr>
+</table>
+<div class="foot">I don't compare volumes of different types: Skyro — registered; Home Credit — since 2013; Atome — cards issued; GCash and Maya — active borrowers; Tala (5M+) — cumulative. Sources and reliability — <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T1 Competitors” and “T1 Adjacent”; <a href="https://microdata.worldbank.org/catalog/7965">Findex 2024</a> (World Bank), <a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4651729-ph-cpi-prt.pdf">TransUnion</a> <a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4467950-ph-cps-q2-26-rpr.pdf">Consumer Pulse 2026</a>.</div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="s rz "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 1 · DETAILS · HOW CLIENTS CHOOSE AND WHERE SALMON WINS</div>
+<h1>Salmon wins by skipping proof of income</h1>
+<div class="two">
+ <div class="crit">
+  <h3>Why they chose a loan <span class="sm">(<a href="https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2025/2025CFISreport.pdf">BSP 2025</a>)</span></h3>
+  <div class="bar"><span class="l">Approval speed</span><span class="b" style="width:124px"></span>31%</div>
+  <div class="bar"><span class="l">Repayment term</span><span class="b" style="width:120px"></span>30%</div>
+  <div class="bar"><span class="l">Rate</span><span class="b" style="width:104px"></span>26%</div>
+  <div class="bar"><span class="l">Easy application</span><span class="b" style="width:96px"></span>24%</div>
+  
+  <h3>Why they dropped the application <span class="sm">(<a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/4651729-ph-cpi-prt.pdf">TransUnion 2026</a>)</span></h3>
+  <div class="bar"><span class="l">Too expensive</span><span class="b g" style="width:140px"></span>35%</div>
+  <div class="bar"><span class="l">Fear of rejection over income</span><span class="b g" style="width:112px"></span>28%</div>
+  <div class="bar"><span class="l">Decision takes too long</span><span class="b g" style="width:88px"></span>22%</div>
+ </div>
+ <div>
+ <div style="font-size:14px;color:#555;margin-bottom:6px"><span style="background:#e9f6ed;padding:1px 6px;border-radius:4px">green</span> — stronger than most · <span style="background:#fdeceb;padding:1px 6px;border-radius:4px">red</span> — weaker</div>
+ <table class="cmp">
+ <tr><th>Criterion</th><th>Salmon</th><th>Skyro</th><th>Home Credit</th><th>BillEase</th><th>Atome</th><th>GCash</th></tr>
+ <tr><td>Price: ₱10,000 purchase for 30 days</td><td>₱0 <span class="sm">(to wallet — with a fee)</span></td><td>n/a</td><td>₱0 <span class="sm">(% rebate)</span></td><td>₱0</td><td>₱0</td><td class="bad">₱500–700</td></tr>
+ <tr><td>Interest-free period</td><td>62 days</td><td>up to 45 days</td><td>% rebate</td><td>62 days</td><td>40 days</td><td class="bad">none</td></tr>
+ <tr><td>No proof of income</td><td class="good">yes, on installment history; limit grows</td><td>n/a</td><td>own clients</td><td>n/a</td><td>yes</td><td>on wallet activity</td></tr>
+ <tr><td>Limit</td><td>up to ₱250,000 <span class="sm">(avg approved ≈₱48k)</span></td><td>up to ₱100,000</td><td>up to ₱50,000</td><td>up to ₱50,000</td><td>up to ₱200,000</td><td>up to ₱50,000</td></tr>
+ <tr><td>Cashback</td><td class="bad">0.5%</td><td>up to 30% by category</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+ <tr><td>Rate transparency</td><td class="bad">not disclosed after grace</td><td>n/a</td><td>3.29–4% a month</td><td>n/a</td><td>n/a</td><td>5–7% per 30 days</td></tr>
+ <tr><td>Reach</td><td class="bad">2.1M MAU <span class="sm">(monthly active; self-reported, estimates 0.8–1.0M)</span></td><td>7M+ registered</td><td>13M+ cumulative</td><td>1.3M new/year</td><td>≈4M cards</td><td>42M MAU</td></tr>
+ </table>
+ <div class="take" style="margin-top:12px;margin-bottom:0"><b>28%</b> fear rejection over income, and Salmon gives a line based on installment history. Weak spots: reach and <b>the undisclosed rate</b>. 46% pick a lender on rate and trust, so my ads show the lender line and the rate</div>
+ </div>
+</div>
+<div class="foot"><a href="https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2025/2025CFISreport.pdf">BSP CFIS 2025</a>; <a href="https://www.transunion.ph/content/dam/transunion/ph/business/collateral/report/credit-perception-index-report-2025.pdf">TransUnion 2025</a> (limit matters to ≈17%), 2026 (rate and trust — 46% each); product websites. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T1 Criteria”, “T1 Comparison”.</div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="s rz r2big"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 1 · DETAILS · NEW AUDIENCE SOURCES</div>
+<h1>≈6M people take first credit yearly</h1>
+<div class="sub">I look through the client's eyes: their job, how they solve it now, why they would switch and what stops them</div>
+<table class="jt" style="margin-top:12px">
+<tr><th>Client's job</th><th style="width:170px">How they solve it now</th><th style="width:250px">How many people · basis</th><th style="width:230px">Why they would switch</th><th style="width:240px">What stops them</th></tr>
+<tr><td>I want a first card, but the bank says no</td><td>Atome, luvit, small loans</td><td><b>≈6M</b> new borrowers a year</td><td>Line with no proof of income, limit grows with payments</td><td class="blk">Fears rejection: with no history, every lender gives a small limit</td></tr>
+<tr><td>Pay now, repay from the salary</td><td>GCash, SPayLater, family</td><td><b>7.8M</b> active GCash borrowers</td><td>₱0 for a 30-day purchase vs ₱500–700 at GCash</td><td class="blk">Loan already in the wallet, one tap; habit</td></tr>
+<tr><td>Buy gadgets in installments</td><td>Home Credit, Skyro, BillEase</td><td><b>≈1.8M</b> smartphones a year on Home Credit installment</td><td>After installment — one line for all purchases, no new application</td><td class="blk">At checkout, Home Credit and Skyro are offered first</td></tr>
+<tr><td>Make it to payday without borrowing from family</td><td>Family, food on credit at the store</td><td><b>49%</b> of adults borrowed from family</td><td>No awkwardness with family; builds credit history</td><td class="blk">7 in 10 think taking a loan is a bad idea (BSP 2025)</td></tr>
+<tr class="own"><td>Already bought on Salmon installment · <b>CRM</b></td><td>Salmon installment</td><td>≈0.45M (estimate)</td><td>No new application: payments already visible</td><td class="blk">Doesn't know they can get a line</td></tr>
+</table>
+<div class="take">For Salmon: for newcomers, <b>95.5%</b> of first deals are installment or a small loan, so I take them <b>to installment first, then to the line</b>, rather than advertising a credit card.</div>
+<div class="foot">Pools overlap, do not add them up. ≈6M — <a href="https://bworldonline.com/banking-finance/2026/11/24/796379/consumer-npls-rise-as-fintechs-disburse-more-small-ticket-loans/">CIBI</a>/CIC, 14M over Mar 2024–Jun 2026 (B); 7.8M — <a href="https://insiderph.com/gcash-wallet-data-fueled-43-loan-surge-kept-defaults-in-check">Mynt</a>, Sep 2026 (B); 1.8M — <a href="https://corporate.homecredit.ph/press-releases/future-focus">Home Credit</a>, 5,000 a day × 365 (A); 49% — <a href="https://microdata.worldbank.org/catalog/7965">Findex 2024</a> (A); 0.45M — my assumption: 10,000+ stores × 3–6 loans a month × 12. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T1 Audience sources”.</div>
+</section>
+
+<!-- SLIDE 4: TACTICS BY SEGMENT -->
+<section class="s rz r2big"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 1 · DETAILS · TACTICS BY SEGMENT</div>
+<h1>Each segment gets a competitor mechanic</h1>
+<table class="tac" style="margin-top:12px">
+<tr><th>Segment · persona</th><th style="width:160px">When and where</th><th style="width:260px">Tactic</th><th style="width:150px">Borrowed from</th><th style="width:200px">Barrier removed</th><th style="width:110px">Status</th></tr>
+<tr><td>1. Private-sector employees · Mylene</td><td>Purchase at checkout, month end · stores</td><td>Line after installment: limit check via QR at checkout; Exp. 1 landing page on current Meta traffic</td><td>Home Credit (Qwarta), BillEase (QR Ph)</td><td>Banks can't see cash wages</td><td><span class="st plan">experiment 1</span><br><span class="st back">stores — backlog</span></td></tr>
+<tr><td>1. IT-BPM (core) · Jerome</td><td>Before payday, 12.12 · Meta: not scaling</td><td>“Check if you qualify” before install; employer later</td><td>GCash, Maya; Tonik (Tendo)</td><td>Fear of scams (51%); loan already in the wallet</td><td><span class="st plan">experiment 1</span><br><span class="st msg">employers — later</span></td></tr>
+<tr><td>2. Young professionals after a first limit · Paolo</td><td>Bank rejection · App Store (ASA)</td><td>Message “the line grows with your payment history”; Exp. 1 doesn't cover him (iOS)</td><td>Banks, Atome</td><td>Fear of rejection (28%); newcomer risk (≈30% delinquent)</td><td><span class="st plan">scaling ASA</span><br><span class="st msg">iOS landing — later</span></td></tr>
+<tr><td>3. Micro-business and sari-sari (corner stores)</td><td>Stock purchases for the store · wholesale chains</td><td>Not launching yet: watching the Home Credit × Puregold card</td><td>Home Credit × Puregold, Tala</td><td>Unstable income</td><td><span class="st msg">later</span></td></tr>
+<tr class="own"><td>Own installment base (not new)</td><td>Last payment · push, SMS, banner</td><td>Adding a line upgrade and a control group</td><td>Home Credit (Qwarta), GCash (GScore)</td><td>No ads needed, risk already visible</td><td><span class="st plan">planned</span></td></tr>
+</table>
+<div class="take">I don't cut price. <b>TikTok is a working channel</b>, but quality is worse (approval 28%, delinquency 7.3%), so I don't scale it; I test incrementality and platform rules. I don't expand the raffle and the celebrity campaign until I test incrementality</div>
+<div class="foot">Platform and regulator rules — slide 52. Google for Paolo — after APR (annual rate) is disclosed on the landing page. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T1 Audience sources” and “T1 Mechanics”.</div>
+</section>
+
+</body></html>

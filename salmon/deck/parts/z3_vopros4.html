@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Task 3, Question 4 — unclear and contradictory</title>
+<style>
+
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#eee;color:#231F20}
+.s{width:1280px;height:720px;background:#fff;margin:0 auto 24px;padding:40px 56px 34px;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.k{font-size:14px;color:#F04C54;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;font-weight:700;max-width:1160px}
+.sub{font-size:17px;color:#555;margin-top:8px}
+.foot{position:absolute;left:56px;right:56px;bottom:12px;font-size:11.5px;color:#5F6066;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;color:#5F6066;letter-spacing:.03em;font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;vertical-align:bottom}
+td{font-size:14.5px;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.3}
+span.sm{font-size:12.5px;color:#777}
+.grp td{background:#fafafa;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#F04C54;padding:6px 8px}
+.grp.g2 td{color:#8a6200}.grp.g3 td{color:#666}
+.ok{color:#1e7b3c;font-weight:700}.no{color:#5F6066}.half{color:#8a6200;font-weight:700}
+.take{margin-top:auto;margin-bottom:18px;background:#231F20;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.4}
+.take b{color:#FF8A8F}
+.two{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:18px}
+.crit h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-bottom:7px;font-size:14px}
+.bar .l{width:170px}
+.bar .b{height:16px;background:#F04C54;border-radius:3px;margin-right:6px}
+.bar .b.g{background:#999}
+.note{font-size:12.5px;color:#777;margin:4px 0 14px}
+td.good{background:#e9f6ed}td.bad{background:#fdeceb}
+.cmp td{font-size:13px;padding:4px 6px;line-height:1.25}
+.cmp td:first-child{font-weight:600}
+.jt td{font-size:12.5px;padding:5px 6px}
+.jt td.blk{color:#b8392f}
+.jt td:first-child{font-weight:700;width:150px}
+.own td{background:#F5F7F9;color:#444}
+.t1 td{font-size:13px;padding:3px 8px;line-height:1.25}
+.t1 .grp td{padding:4px 8px;font-size:11.5px}
+.t1 span.sm{font-size:11.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.kpi{background:#F5F7F9;border-radius:14px;padding:14px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:#231F20;line-height:1.1}
+.kpi .v small{font-size:16px;color:#777;font-weight:600}
+.kpi .t{font-size:14.5px;margin-top:6px;line-height:1.3}
+.kpi .src{font-size:11.5px;color:#5F6066;margin-top:6px}
+.kpi.red{background:#fdeeed}.kpi.green{background:#e9f6ed}
+.fun{margin-top:16px}
+.fr{display:grid;grid-template-columns:330px 1fr 300px;gap:14px;align-items:center;margin-bottom:9px}
+.fr .lab{font-size:14.5px;font-weight:600;line-height:1.25}
+.fr .lab span{display:block;font-weight:400;font-size:12px;color:#777}
+.fr .barw{height:34px;background:#f3f3f4;border-radius:6px;position:relative}
+.fr .bb{height:34px;border-radius:6px;background:#F04C54;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
+.fr .bb.grey{background:#9a9a9a}.fr .bb.dark{background:#231F20}
+.fr .basis{font-size:12px;color:#666;line-height:1.3}
+.tac td{font-size:12.5px;padding:5px 6px}
+.tac td:first-child{font-weight:700;width:140px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.st.plan{background:#e3f4e8;color:#1e7b3c}.st.back{background:#fff4d6;color:#8a6200}.st.msg{background:#eee;color:#555}
+
+.sc td{font-size:12.5px;padding:5px 6px;vertical-align:top}
+.sc td:first-child{font-weight:700;width:175px}
+.dot{color:#F04C54;letter-spacing:1px;font-size:13px}
+.pri{display:inline-block;font-weight:700;font-size:12px;border-radius:12px;padding:2px 8px;background:#F04C54;color:#fff}
+.pri.p2{background:#f08a82}.pri.p3{background:#bbb}
+.no td{color:#5F6066;font-size:12px;padding:3px 6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.card{border-radius:14px;padding:14px 16px;background:#F5F7F9;font-size:12.5px;line-height:1.35}
+.card.c1{background:#fdeeed}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .who{color:#555;margin-bottom:8px;font-size:12.5px}
+.card dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px}
+.card dt{color:#5F6066;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding-top:1px}
+.card dd{margin:0}
+.card .why{margin-top:10px;padding-top:8px;border-top:1px solid #ddd;font-weight:600}
+
+.seg td{font-size:12px;padding:4px 5px;vertical-align:top;line-height:1.25}
+.seg td:first-child{font-weight:700;width:150px}
+.seg th{font-size:10.5px;padding:4px 5px}
+.chan td{font-size:14px;padding:6px 8px;text-align:right}
+.chan td:first-child{text-align:left;font-weight:600}
+.chan th{text-align:right}.chan th:first-child{text-align:left}
+.hl td{background:#e9f6ed}.lo td{background:#fdeceb}
+
+.c5 td{font-size:14px;padding:8px 8px}
+.c5 td:first-child{font-weight:800;color:#F04C54;width:30px;font-size:18px}
+.c5 td.dec{font-weight:600;width:250px}
+.ch td,.ch th{text-align:center}.ch td:first-child,.ch th:first-child{text-align:left;font-weight:700}
+.ch td{font-size:14px;padding:7px 6px}
+.ch tr.ref td{color:#666;background:#fafafa}
+.ob{display:flex;align-items:flex-end;gap:12px;height:210px;margin-top:10px;border-bottom:2px solid #ddd}
+.ob div{flex:1;text-align:center;font-size:13px}
+.ob .bx{background:#9a9a9a;border-radius:5px 5px 0 0;color:#fff;font-weight:700;font-size:13px;padding-top:4px}
+.ob .bx.hi{background:#F04C54}
+.ob .m{font-size:12.5px;color:#666;margin-top:4px}
+.mk{font-weight:700}
+.bar{white-space:nowrap}.t1 td:last-child{white-space:nowrap;text-align:right}
+
+.dec td{font-size:12.5px;padding:3px 7px;line-height:1.22}.dec th{padding:4px 7px}
+.dec td.c{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:12px;padding:2px 9px;white-space:nowrap}
+.tag.up{background:#e3f4e8;color:#1e7b3c}.tag.down{background:#fdeceb;color:#b8392f}.tag.hold{background:#fff4d6;color:#8a6200}.tag.dig{background:#e8eefc;color:#2f55b8}
+.num{text-align:right;white-space:nowrap}
+.re td{font-size:14px;padding:7px 8px}
+.re tr.tot td{font-weight:700;border-top:2px solid #231F20}
+.side{background:#F5F7F9;border-radius:14px;padding:14px 18px;font-size:14px;line-height:1.4}
+.side h3{font-size:15px;margin-bottom:6px}
+.dg td{font-size:14.5px;padding:9px 8px;line-height:1.32}
+.dg td:first-child{font-weight:700;width:30px;color:#F04C54;font-size:16px}
+
+.rg td{font-size:12.3px;padding:3px 7px;line-height:1.22}
+.rg th{padding:4px 7px}
+.rg .grp td{font-size:11px;padding:4px 7px}
+.rb td{font-size:12.8px;padding:5px 7px;line-height:1.26}
+.yes{color:#b8392f;font-weight:700}.nn{color:#5F6066}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{border:1px solid #e3e3e6;border-radius:12px;padding:9px 13px;font-size:12.2px;line-height:1.3}
+.card h3{font-size:14.5px;margin-bottom:5px}
+.card .row{display:grid;grid-template-columns:78px 1fr;gap:6px;margin-top:4px}
+.card .lb{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.lb.f{color:#555}.lb.t{color:#2f55b8}.lb.d{color:#1e7b3c}
+.card ol{margin-left:15px}.card ol li{margin-bottom:1px}
+.tt td{font-size:12.3px;padding:5px 7px;line-height:1.26}
+.tt td:first-child{font-weight:700;width:170px}
+.tt th.f{color:#555}.tt th.t{color:#2f55b8}.tt th.d{color:#1e7b3c}
+
+.rk td{font-size:13px;padding:4px 7px;text-align:right;vertical-align:middle}.rk td:first-child{text-align:left;font-weight:600;line-height:1.15}.rk th{text-align:right;font-size:11px}.rk th:first-child{text-align:left}.rk .sm{font-weight:400}
+.mo td{font-size:13.5px;padding:5px 8px;text-align:right}.mo td:first-child{text-align:left;font-weight:600}.mo th{text-align:right}.mo th:first-child{text-align:left}
+.bx3{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}.bx3 .card{font-size:14.5px;line-height:1.45}.bx3 li{margin-bottom:5px}.bx3 .card h2{font-size:16px;margin-bottom:6px}.bx3 ol,.bx3 ul{padding-left:18px}.odd{display:inline-block;background:#fff4d6;color:#8a6200;font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;margin-left:4px;white-space:nowrap;vertical-align:middle;line-height:1.4}
+/* v4 */
+.foot{font-size:13px;color:#8a8a8a;line-height:1.3;bottom:10px}
+.s.res .k{color:#5F6066}.s.res .k b{color:#F04C54;font-weight:700}
+.s.res th{font-size:13px}
+.s.main th{font-size:14px;text-transform:none;letter-spacing:0;color:#777}
+.s.main .take{font-size:18px;line-height:1.4;padding:14px 20px}
+.s.main .sub{font-size:18px}
+.s.main .note{font-size:16px;color:#666}
+.lg{display:flex;gap:22px;font-size:15px;color:#555;align-items:center;flex-wrap:wrap}
+.lg i{display:inline-block;vertical-align:middle;margin-right:6px}
+
+
+.cards{gap:12px;margin-top:12px}
+.card{font-size:13px;line-height:1.3;padding:9px 13px}
+.card h3{font-size:15px;margin-bottom:3px}
+.card .row{grid-template-columns:84px 1fr;gap:6px;margin-top:4px}
+.card .lb{font-size:13px;letter-spacing:0;text-transform:none;padding-top:0}
+.card ol{margin-left:16px}
+.tt td{font-size:13px;padding:4px 7px;line-height:1.22}
+.tt td:first-child{width:180px}
+.rb2 td{font-size:17px;padding:9px 10px;line-height:1.3;vertical-align:middle}
+.rb2 td:first-child{font-weight:700;width:330px}
+.rb2 .tag{font-size:15px}
+
+</style><link rel="stylesheet" href="../assets/brand.css"><style>html,body{margin:0!important;background:#fff!important;overflow:hidden}.s{margin:0!important;transform-origin:0 0}</style>
+<script>
+(function(){function show(){var k=parseInt((location.hash||'#1').slice(1))||1;var ss=document.querySelectorAll('.s');
+ss.forEach(function(s,i){s.style.display=(i==k-1)?'':'none'});var s=ss[k-1];if(!s)return;
+var sc=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='scale('+sc+')';}
+addEventListener('hashchange',show);addEventListener('resize',show);addEventListener('DOMContentLoaded',show);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+var m=h.match(/^https:\/\/slide\.invalid\/(\d+)/);if(m){e.preventDefault();parent.postMessage({go:+m[1]},'*');return;}
+if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener';}});})();
+</script></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg5g" x1="0" x2="1"><stop offset="0" stop-color="#F04C54"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+<symbol id="mk5" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="url(#lg5g)"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="url(#lg5g)" opacity=".85"/></symbol>
+<symbol id="mk5w" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="#fff"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="#fff" opacity=".8"/></symbol></defs></svg>
+<section class="s res r2big"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 3 · DETAILS · QUESTION 4 · FOUR OPEN DATA ODDITIES</div>
+<h1>Four oddities change decisions</h1>
+<div class="cards"><div class="card"><h3>1. moloco is costly, yet its customers look suspiciously good</h3><div class="row"><div class="lb f">Found</div><div>Cost per activation ₱3,331*, approval 50% vs 33% (p&nbsp;&lt;&nbsp;0.001), spend ₱34.8k vs ₱9.9k</div></div><div class="row"><div class="lb t">Think</div><div><ol><li><b>Small sample (96 applications)</b> and optimization on a late funnel event (activation)</li><li>Cannibalizing organic: unlikely</li><li>Broken event passing from the MMP (postbacks)</li></ol></div></div><div class="row"><div class="lb d">Do</div><div>Pause it, reconcile postbacks, run a geo holdout. <b>If organic holds without moloco, I switch it off; if it drops, I bring it back as a small test.</b> Aug 10 is both moloco’s start and the referral approval drop: I’ll match device IDs to see if moloco takes their attribution</div></div></div><div class="card"><h3>2. “Unknown” grew 4×</h3><div class="row"><div class="lb f">Found</div><div>Step on Aug 6: ≈85 (Aug 1–5) → ≈270 installs a day, before moloco; ≈330 from Aug 10</div></div><div class="row"><div class="lb t">Think</div><div><ol><li><b>A new source without a link</b> (QR, PR)</li><li><b>Lost Meta attribution</b></li><li>Bots or an SDK failure</li></ol></div></div><div class="row"><div class="lb d">Do</div><div>Break down by platform and day: <b>tag the source, fix Meta postbacks or filter bots</b></div></div></div><div class="card"><h3>3. “Bring a Friend” approval drop</h3><div class="row"><div class="lb f">Found</div><div>43% → 19% after Aug 10; no change for paid</div></div><div class="row"><div class="lb t">Think</div><div><ol><li><b>The decision changed, not the traffic:</b> same installs (≈135 a day), approval fell in a single day</li><li>A new rule or a scoring bug</li></ol></div></div><div class="row"><div class="lb d">Do</div><div>Ask the risk team. <b>If it is fraud, I pay the bonus after the first repayment; if the rule is too strict, I ask to relax it</b></div></div></div><div class="card"><h3>4. No revenue per line</h3><div class="row"><div class="lb f">Found</div><div>Spend and delinquency are there; revenue is not</div></div><div class="row"><div class="lb t">Think</div><div><ol><li>1.9% of spend is my assumption</li><li>Risk-adjusted, ASA pays back from 1.07%, Google and Meta from ≈3%</li></ol></div></div><div class="row"><div class="lb d">Do</div><div>Ask finance. <b>Below ≈1.9%: Meta Android and TikTok another −⅓; from ≈3%: grow Meta and Google</b></div></div></div></div>
+<div class="take"><b>I don’t scale or kill an untested hypothesis:</b> I hold or pause</div>
+<div class="foot">Conversions data, Mar–Jul; August is a signal. * August is immature; adjusted ≈₱2.0–2.4k. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T3 Oddities”.</div>
+</section><section class="s res r2mid"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 3 · DETAILS · QUESTION 4 · NINE EXPLAINED ODDITIES</div>
+<h1>Nine oddities don’t change the findings</h1>
+<div class="sub" style="font-size:16px">I checked every sheet: the funnel is consistent, no duplicates or blank rows, totals match to the unit</div>
+<table class="tt" style="margin-top:10px"><tr><th>Oddity</th><th class="f">Found</th><th class="t">Think</th><th class="d">Did / would do</th></tr><tr><td>iOS outage May 5–24</td><td>ASA and Meta iOS: 0 sign-ups with normal installs; ≈340 activations not recorded</td><td>iOS sign-up tracking failure</td><td>Excluded the days (otherwise ASA is 15% costlier)</td></tr><tr><td>No spend on some days</td><td>Retargeting Jul 1–14: activations but no spend. Display <span style="white-space:nowrap">Jul 20–26</span>: no spend and no conversions</td><td>Retargeting: broken spend export; display: paused</td><td>Excluded the days from cost (no effect on Google cost)</td></tr><tr><td>August is immature</td><td>Aug 31: organic has 1 activation per 349 installs</td><td>Activation takes weeks</td><td>I compare Mar–Jul</td></tr><tr><td>Activations “shift” between sheets</td><td>Line Usage for March is 28% lower; 6-month totals match</td><td>Install day vs activation month</td><td>I use one cohort in the calc</td></tr><tr><td>Limit without activation</td><td>97 rows: approved, not activated</td><td>The limit is set at approval</td><td>I divide the limit by approved lines</td></tr><tr><td>CTR (clicks per impression) is identical</td><td>≈1.2% for every campaign</td><td>Data smoothed at export</td><td>I don’t use it; I ask for raw clicks</td></tr><tr><td>“Clicks” for organic</td><td>2.2 clicks per install</td><td>These are store page views</td><td>I don’t use it</td></tr><tr><td>Organic spike <span style="white-space:nowrap">Jun 22–28</span></td><td>810 installs a day vs ≈400</td><td>External event: PR, promo, payday</td><td>Excluded from the trend; will ask what it was</td></tr><tr><td>No August in FPD</td><td>Delinquency only for Mar–Jul</td><td>First payment not due yet</td><td>I count delinquency for Mar–Jul</td></tr></table>
+<div class="take">Cleaning the data is not enough. <b>I would remove the sources of errors:</b> an alert on zero sign-ups, spend reconciled with ad accounts, cohort labels</div>
+<div class="foot">Full log: <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T3 Oddities”; excluded days: sheet “T3 Windows &amp; cleaning”. ≈340 = 20 days × (11.6 + 5.5) activations a day. Daily CTR 1.1–1.3%. Jun 22–28 spike: normal activation (8.4% vs 8.9%).</div>
+</section><section class="s main "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 3 · QUESTION 4 · WHAT COULD CHANGE THE FINDINGS</div>
+<h1>Two findings hold at almost any rate</h1>
+<table class="rb2" style="margin-top:16px"><tr><th>Finding</th><th>What would change it</th><th>Status</th></tr><tr><td>Grow ASA</td><td>Incrementality test Dec 8–21 (iOS installs by Dec 22, activations by Jan 5): if ASA largely cannibalizes organic, no steps</td><td><span class="tag up">robust if revenue ≥1.1%</span></td></tr><tr><td>Halve affiliates</td><td>The revenue rate won’t change it: payback from 5.1%. I pick which partners stay from their reports</td><td><span class="tag up">robust</span></td></tr><tr><td>Fix KYC</td><td>The 8&nbsp;pp gap may come from the audience; the backlog KYC test will separate it</td><td><span class="tag dig">awaiting check</span></td></tr><tr><td>Don’t grow Google, Meta, TikTok</td><td>Below ≈1.9% I cut Meta Android and TikTok by another third. From ≈3%, Meta (up to CAC ≈₱620) and Google (up to ≈₱550) pay back risk-adjusted: then the goal is growth and I scale them up to that cost</td><td><span class="tag hold">conditional</span></td></tr><tr><td>6-month horizon</td><td>Over 12 months (retention −10% a month after month 5) Meta and Google are <span style="white-space:nowrap">≈−₱70…−180</span> risk-adjusted, near zero. So I hold Meta rather than cut deeper; I check retention before deciding</td><td><span class="tag hold">conditional</span></td></tr><tr><td>moloco paused</td><td>If the attribution audit is clean, I bring it back as a small test</td><td><span class="tag hold">conditional</span></td></tr><tr><td>Hold brand, retargeting, PMax</td><td>Switchback, holdout, delinquency by campaign</td><td><span class="tag dig">awaiting check</span></td></tr></table>
+<div class="take">The first thing I ask Salmon is <b>revenue per line</b>. If the audit finds attribution errors, I switch off moloco and recompute August</div>
+<div class="foot">Break-even rates: March cohort, 6 months; 12 months is my retention extrapolation; “risk-adjusted” means minus FPD per activation. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T3 Robustness” (rate: “Economics”!B1).</div>
+</section>
+</body></html>

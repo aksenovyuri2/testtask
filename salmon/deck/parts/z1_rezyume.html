@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Task 1 — summary</title><style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#eee;color:#231F20}
+.s{width:1280px;height:720px;background:#fff;margin:0 auto 24px;padding:40px 56px 34px;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.k{font-size:14px;color:#F04C54;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;font-weight:700;max-width:1160px}
+.sub{font-size:17px;color:#555;margin-top:8px}
+.foot{position:absolute;left:56px;right:56px;bottom:12px;font-size:11.5px;color:#5F6066;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;color:#5F6066;letter-spacing:.03em;font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;vertical-align:bottom}
+td{font-size:14.5px;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.3}
+span.sm{font-size:12.5px;color:#777}
+.grp td{background:#fafafa;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#F04C54;padding:6px 8px}
+.grp.g2 td{color:#8a6200}.grp.g3 td{color:#666}
+.ok{color:#1e7b3c;font-weight:700}.no{color:#5F6066}.half{color:#8a6200;font-weight:700}
+.take{margin-top:auto;margin-bottom:18px;background:#231F20;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.4}
+.take b{color:#FF8A8F}
+.two{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:18px}
+.crit h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-bottom:7px;font-size:14px}
+.bar .l{width:170px}
+.bar .b{height:16px;background:#F04C54;border-radius:3px;margin-right:6px}
+.bar .b.g{background:#999}
+.note{font-size:12.5px;color:#777;margin:4px 0 14px}
+td.good{background:#e9f6ed}td.bad{background:#fdeceb}
+.cmp td{font-size:13px;padding:4px 6px;line-height:1.25}
+.cmp td:first-child{font-weight:600}
+.jt td{font-size:12.5px;padding:5px 6px}
+.jt td.blk{color:#b8392f}
+.jt td:first-child{font-weight:700;width:150px}
+.own td{background:#F5F7F9;color:#444}
+.t1 td{font-size:13px;padding:3px 8px;line-height:1.25}
+.t1 .grp td{padding:4px 8px;font-size:11.5px}
+.t1 span.sm{font-size:11.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.kpi{background:#F5F7F9;border-radius:14px;padding:14px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:#231F20;line-height:1.1}
+.kpi .v small{font-size:16px;color:#777;font-weight:600}
+.kpi .t{font-size:14.5px;margin-top:6px;line-height:1.3}
+.kpi .src{font-size:11.5px;color:#5F6066;margin-top:6px}
+.kpi.red{background:#fdeeed}.kpi.green{background:#e9f6ed}
+.fun{margin-top:16px}
+.fr{display:grid;grid-template-columns:330px 1fr 300px;gap:14px;align-items:center;margin-bottom:9px}
+.fr .lab{font-size:14.5px;font-weight:600;line-height:1.25}
+.fr .lab span{display:block;font-weight:400;font-size:12px;color:#777}
+.fr .barw{height:34px;background:#f3f3f4;border-radius:6px;position:relative}
+.fr .bb{height:34px;border-radius:6px;background:#F04C54;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
+.fr .bb.grey{background:#9a9a9a}.fr .bb.dark{background:#231F20}
+.fr .basis{font-size:12px;color:#666;line-height:1.3}
+.tac td{font-size:12.5px;padding:5px 6px}
+.tac td:first-child{font-weight:700;width:140px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.st.plan{background:#e3f4e8;color:#1e7b3c}.st.back{background:#fff4d6;color:#8a6200}.st.msg{background:#eee;color:#555}
+
+.sc td{font-size:12.5px;padding:5px 6px;vertical-align:top}
+.sc td:first-child{font-weight:700;width:175px}
+.dot{color:#F04C54;letter-spacing:1px;font-size:13px}
+.pri{display:inline-block;font-weight:700;font-size:12px;border-radius:12px;padding:2px 8px;background:#F04C54;color:#fff}
+.pri.p2{background:#f08a82}.pri.p3{background:#bbb}
+.no td{color:#5F6066;font-size:12px;padding:3px 6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.card{border-radius:14px;padding:14px 16px;background:#F5F7F9;font-size:12.5px;line-height:1.35}
+.card.c1{background:#fdeeed}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .who{color:#555;margin-bottom:8px;font-size:12.5px}
+.card dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px}
+.card dt{color:#5F6066;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding-top:1px}
+.card dd{margin:0}
+.card .why{margin-top:10px;padding-top:8px;border-top:1px solid #ddd;font-weight:600}
+
+.seg td{font-size:12px;padding:4px 5px;vertical-align:top;line-height:1.25}
+.seg td:first-child{font-weight:700;width:150px}
+.seg th{font-size:10.5px;padding:4px 5px}
+.chan td{font-size:14px;padding:6px 8px;text-align:right}
+.chan td:first-child{text-align:left;font-weight:600}
+.chan th{text-align:right}.chan th:first-child{text-align:left}
+.hl td{background:#e9f6ed}.lo td{background:#fdeceb}
+.ans3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.an{background:#F5F7F9;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.38}
+.an h3{font-size:12.5px;color:#F04C54;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.an p{margin-bottom:7px}
+.nd{margin-top:14px;background:#fdeeed;border-radius:12px;padding:11px 16px;font-size:13.5px;line-height:1.4}
+
+/* v4: основной поток */
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.bg{background:#F5F7F9;border-radius:16px;padding:26px 26px 30px;min-height:290px}
+.bg h3{font-size:15px;color:#F04C54;text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px}
+.bg .v{font-size:56px;font-weight:700;line-height:1.05;margin:6px 0 16px}
+.bg .v small{font-size:19px;color:#777;font-weight:600}
+.bg p{font-size:20px;line-height:1.4}
+.ndl{margin-top:22px;background:#fdeeed;border-radius:12px;padding:14px 20px;font-size:18px;line-height:1.45;color:#444}
+.ndl b{color:#231F20}
+.s .foot{font-size:12.5px}
+
+/* executive summary v2 */
+.es3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.es{background:#fff!important;color:#231F20!important;border-radius:16px;padding:16px 18px 14px;font-size:14px;line-height:1.38}
+.es *{color:inherit}
+.es h3{font-size:12.5px;color:#F04C54!important;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px}
+.es .q{font-size:15.5px;font-weight:700;line-height:1.25;margin-bottom:10px;min-height:40px}
+.es .lb{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#8A8C93!important;margin:8px 0 3px}
+.es .lb.p{color:#2B1A4F!important}
+.es p{margin-bottom:5px}
+.es .pr{background:#FDEEED;border-radius:10px;padding:8px 10px;margin-top:2px}
+.es .sl{font-size:11.5px;color:#8A8C93!important;margin-top:8px}
+.esn{margin-top:12px;background:#fff;border-radius:14px;padding:10px 18px;font-size:14px;line-height:1.4;color:#444}
+.esn b{color:#231F20}
+</style><link rel="stylesheet" href="../assets/brand.css"><style>html,body{margin:0!important;background:#fff!important;overflow:hidden}.s{margin:0!important;transform-origin:0 0}</style>
+<script>
+(function(){function show(){var k=parseInt((location.hash||'#1').slice(1))||1;var ss=document.querySelectorAll('.s');
+ss.forEach(function(s,i){s.style.display=(i==k-1)?'':'none'});var s=ss[k-1];if(!s)return;
+var sc=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='scale('+sc+')';}
+addEventListener('hashchange',show);addEventListener('resize',show);addEventListener('DOMContentLoaded',show);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+var m=h.match(/^https:\/\/slide\.invalid\/(\d+)/);if(m){e.preventDefault();parent.postMessage({go:+m[1]},'*');return;}
+if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener';}});})();
+</script></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg5g" x1="0" x2="1"><stop offset="0" stop-color="#F04C54"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+<symbol id="mk5" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="url(#lg5g)"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="url(#lg5g)" opacity=".85"/></symbol>
+<symbol id="mk5w" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="#fff"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="#fff" opacity=".8"/></symbol></defs></svg>
+<section class="s sum5"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 1 · SUMMARY</div>
+<h1>I grow on people banks reject</h1>
+<div class="es3">
+<div class="es"><h3>1 · Competitors and audience sources</h3>
+<div class="q">Who Salmon really competes with and where most new clients are</div>
+<div class="lb">Found</div>
+<p>Direct competitors are Skyro, Home Credit, BillEase, Atome: same client, same job, same checkout. All charge ₱0 for 30 days, so price won't win.</p>
+<p>The largest source is first-time credit: ≈6M new borrowers a year. Next come GCash borrowers (7.8M) and buyers of gadgets on installment.</p>
+<div class="lb p">I propose</div>
+<div class="pr">Compete not on price but on a limit that grows with payments and a line with no proof of income. I take newcomers to installment first, then to the line.</div>
+<div class="sl">Slides 5–6, 10–12</div></div>
+<div class="es"><h3>2 · Middle-class audiences</h3>
+<div class="q">Whom to acquire and why them</div>
+<div class="lb">Found</div>
+<p>The middle class means private-sector employees (≈12M) and young professionals aged 25–34 (≈10M). App Store search brings the best clients on cost and risk: CAC ₱357.</p>
+<div class="lb p">I propose</div>
+<div class="pr"><b>1. Paolo</b>, a young professional after a first limit: extra budget goes to ASA, the only channel that pays back risk-adjusted.<br><b>2. Mylene and Jerome</b>, employees and IT&#8209;BPM: via stores, the own base and experiment&nbsp;1, with no extra ad spend.</div>
+<div class="sl">Slides 7, 13–15</div></div>
+<div class="es"><h3>3 · Competitor mechanics</h3>
+<div class="q">What works for competitors and what Salmon should take</div>
+<div class="lb">Found</div>
+<p>What works: “check if you qualify” (GCash, banks), KYC via National ID (BPI), referrals (Tala), in-store points and employers (Home Credit, Tendo). In Salmon referrals, approval fell from 43% to 19% after Aug 10.</p>
+<div class="lb p">I propose</div>
+<div class="pr">Two mechanics go into experiments: a check before install (Exp.&nbsp;1) and a line offer to the own installment base (Exp.&nbsp;2). KYC via National ID goes to the backlog; I fix referrals. Stores and employers come after the company answers.</div>
+<div class="sl">Slides 8–9, 16–17</div></div>
+</div>
+<div class="foot">Segments overlap, do not add them up; middle class is an estimate based on <a href="https://pidswebs.pids.gov.ph/CDN/document/pidsdps2601.pdf">PIDS</a>. ≈6M — <a href="https://bworldonline.com/banking-finance/2026/11/24/796379/consumer-npls-rise-as-fintechs-disburse-more-small-ticket-loans/">CIBI</a>/CIC; 7.8M — <a href="https://insiderph.com/gcash-wallet-data-fueled-43-loan-surge-kept-defaults-in-check">Mynt</a>. CAC is cost per activation. Salmon data: Mar–Aug 2026.</div>
+</section></body></html>

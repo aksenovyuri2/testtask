@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Task 3, Question 1 — key findings from the data</title>
+<style>
+
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#eee;color:#231F20}
+.s{width:1280px;height:720px;background:#fff;margin:0 auto 24px;padding:40px 56px 34px;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.k{font-size:14px;color:#F04C54;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;font-weight:700;max-width:1160px}
+.sub{font-size:17px;color:#555;margin-top:8px}
+.foot{position:absolute;left:56px;right:56px;bottom:12px;font-size:11.5px;color:#5F6066;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;color:#5F6066;letter-spacing:.03em;font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;vertical-align:bottom}
+td{font-size:14.5px;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.3}
+span.sm{font-size:12.5px;color:#777}
+.grp td{background:#fafafa;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#F04C54;padding:6px 8px}
+.grp.g2 td{color:#8a6200}.grp.g3 td{color:#666}
+.ok{color:#1e7b3c;font-weight:700}.no{color:#5F6066}.half{color:#8a6200;font-weight:700}
+.take{margin-top:auto;margin-bottom:18px;background:#231F20;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.4}
+.take b{color:#FF8A8F}
+.two{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:18px}
+.crit h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-bottom:7px;font-size:14px}
+.bar .l{width:170px}
+.bar .b{height:16px;background:#F04C54;border-radius:3px;margin-right:6px}
+.bar .b.g{background:#999}
+.note{font-size:12.5px;color:#777;margin:4px 0 14px}
+td.good{background:#e9f6ed}td.bad{background:#fdeceb}
+.cmp td{font-size:13px;padding:4px 6px;line-height:1.25}
+.cmp td:first-child{font-weight:600}
+.jt td{font-size:12.5px;padding:5px 6px}
+.jt td.blk{color:#b8392f}
+.jt td:first-child{font-weight:700;width:150px}
+.own td{background:#F5F7F9;color:#444}
+.t1 td{font-size:13px;padding:3px 8px;line-height:1.25}
+.t1 .grp td{padding:4px 8px;font-size:11.5px}
+.t1 span.sm{font-size:11.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.kpi{background:#F5F7F9;border-radius:14px;padding:14px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:#231F20;line-height:1.1}
+.kpi .v small{font-size:16px;color:#777;font-weight:600}
+.kpi .t{font-size:14.5px;margin-top:6px;line-height:1.3}
+.kpi .src{font-size:11.5px;color:#5F6066;margin-top:6px}
+.kpi.red{background:#fdeeed}.kpi.green{background:#e9f6ed}
+.fun{margin-top:16px}
+.fr{display:grid;grid-template-columns:330px 1fr 300px;gap:14px;align-items:center;margin-bottom:9px}
+.fr .lab{font-size:14.5px;font-weight:600;line-height:1.25}
+.fr .lab span{display:block;font-weight:400;font-size:12px;color:#777}
+.fr .barw{height:34px;background:#f3f3f4;border-radius:6px;position:relative}
+.fr .bb{height:34px;border-radius:6px;background:#F04C54;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
+.fr .bb.grey{background:#9a9a9a}.fr .bb.dark{background:#231F20}
+.fr .basis{font-size:12px;color:#666;line-height:1.3}
+.tac td{font-size:12.5px;padding:5px 6px}
+.tac td:first-child{font-weight:700;width:140px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.st.plan{background:#e3f4e8;color:#1e7b3c}.st.back{background:#fff4d6;color:#8a6200}.st.msg{background:#eee;color:#555}
+
+.sc td{font-size:12.5px;padding:5px 6px;vertical-align:top}
+.sc td:first-child{font-weight:700;width:175px}
+.dot{color:#F04C54;letter-spacing:1px;font-size:13px}
+.pri{display:inline-block;font-weight:700;font-size:12px;border-radius:12px;padding:2px 8px;background:#F04C54;color:#fff}
+.pri.p2{background:#f08a82}.pri.p3{background:#bbb}
+.no td{color:#5F6066;font-size:12px;padding:3px 6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.card{border-radius:14px;padding:14px 16px;background:#F5F7F9;font-size:12.5px;line-height:1.35}
+.card.c1{background:#fdeeed}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .who{color:#555;margin-bottom:8px;font-size:12.5px}
+.card dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px}
+.card dt{color:#5F6066;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding-top:1px}
+.card dd{margin:0}
+.card .why{margin-top:10px;padding-top:8px;border-top:1px solid #ddd;font-weight:600}
+
+.seg td{font-size:12px;padding:4px 5px;vertical-align:top;line-height:1.25}
+.seg td:first-child{font-weight:700;width:150px}
+.seg th{font-size:10.5px;padding:4px 5px}
+.chan td{font-size:14px;padding:6px 8px;text-align:right}
+.chan td:first-child{text-align:left;font-weight:600}
+.chan th{text-align:right}.chan th:first-child{text-align:left}
+.hl td{background:#e9f6ed}.lo td{background:#fdeceb}
+
+.c5 td{font-size:14px;padding:8px 8px}
+.c5 td:first-child{font-weight:800;color:#F04C54;width:30px;font-size:18px}
+.c5 td.dec{font-weight:600;width:250px}
+.ch td,.ch th{text-align:center}.ch td:first-child,.ch th:first-child{text-align:left;font-weight:700}
+.ch td{font-size:14px;padding:7px 6px}
+.ch tr.ref td{color:#666;background:#fafafa}
+.ob{display:flex;align-items:flex-end;gap:12px;height:210px;margin-top:10px;border-bottom:2px solid #ddd}
+.ob div{flex:1;text-align:center;font-size:13px}
+.ob .bx{background:#9a9a9a;border-radius:5px 5px 0 0;color:#fff;font-weight:700;font-size:13px;padding-top:4px}
+.ob .bx.hi{background:#F04C54}
+.ob .m{font-size:12.5px;color:#666;margin-top:4px}
+.mk{font-weight:700}
+.bar{white-space:nowrap}.t1 td:last-child{white-space:nowrap;text-align:right}
+
+.dec td{font-size:12.5px;padding:3px 7px;line-height:1.22}.dec th{padding:4px 7px}
+.dec td.c{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:12px;padding:2px 9px;white-space:nowrap}
+.tag.up{background:#e3f4e8;color:#1e7b3c}.tag.down{background:#fdeceb;color:#b8392f}.tag.hold{background:#fff4d6;color:#8a6200}.tag.dig{background:#e8eefc;color:#2f55b8}
+.num{text-align:right;white-space:nowrap}
+.re td{font-size:14px;padding:7px 8px}
+.re tr.tot td{font-weight:700;border-top:2px solid #231F20}
+.side{background:#F5F7F9;border-radius:14px;padding:14px 18px;font-size:14px;line-height:1.4}
+.side h3{font-size:15px;margin-bottom:6px}
+.dg td{font-size:14.5px;padding:9px 8px;line-height:1.32}
+.dg td:first-child{font-weight:700;width:30px;color:#F04C54;font-size:16px}
+
+.rg td{font-size:12.3px;padding:3px 7px;line-height:1.22}
+.rg th{padding:4px 7px}
+.rg .grp td{font-size:11px;padding:4px 7px}
+.rb td{font-size:12.8px;padding:5px 7px;line-height:1.26}
+.yes{color:#b8392f;font-weight:700}.nn{color:#5F6066}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{border:1px solid #e3e3e6;border-radius:12px;padding:9px 13px;font-size:12.2px;line-height:1.3}
+.card h3{font-size:14.5px;margin-bottom:5px}
+.card .row{display:grid;grid-template-columns:78px 1fr;gap:6px;margin-top:4px}
+.card .lb{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.lb.f{color:#555}.lb.t{color:#2f55b8}.lb.d{color:#1e7b3c}
+.card ol{margin-left:15px}.card ol li{margin-bottom:1px}
+.tt td{font-size:12.3px;padding:5px 7px;line-height:1.26}
+.tt td:first-child{font-weight:700;width:170px}
+.tt th.f{color:#555}.tt th.t{color:#2f55b8}.tt th.d{color:#1e7b3c}
+
+.rk td{font-size:13px;padding:4px 7px;text-align:right;vertical-align:middle}.rk td:first-child{text-align:left;font-weight:600;line-height:1.15}.rk th{text-align:right;font-size:11px}.rk th:first-child{text-align:left}.rk .sm{font-weight:400}
+.mo td{font-size:13.5px;padding:5px 8px;text-align:right}.mo td:first-child{text-align:left;font-weight:600}.mo th{text-align:right}.mo th:first-child{text-align:left}
+.bx3{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}.bx3 .card{font-size:14.5px;line-height:1.45}.bx3 li{margin-bottom:5px}.bx3 .card h2{font-size:16px;margin-bottom:6px}.bx3 ol,.bx3 ul{padding-left:18px}.odd{display:inline-block;background:#fff4d6;color:#8a6200;font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;margin-left:4px;white-space:nowrap;vertical-align:middle;line-height:1.4}
+/* v4 */
+.foot{font-size:13px;color:#8a8a8a;line-height:1.3;bottom:10px}
+.s.res .k{color:#5F6066}.s.res .k b{color:#F04C54;font-weight:700}
+.s.res th{font-size:13px}
+.s.main th{font-size:14px;text-transform:none;letter-spacing:0;color:#777}
+.s.main .take{font-size:18px;line-height:1.4;padding:14px 20px}
+.s.main .sub{font-size:18px}
+.s.main .note{font-size:16px;color:#666}
+.lg{display:flex;gap:22px;font-size:15px;color:#555;align-items:center;flex-wrap:wrap}
+.lg i{display:inline-block;vertical-align:middle;margin-right:6px}
+
+
+.c5 td{font-size:14px;padding:6px 8px;line-height:1.3}
+.c5 td.dec{width:300px}
+.ch2 td{font-size:15.5px;padding:10px 8px;text-align:right;vertical-align:middle}
+.ch2 td:first-child{text-align:left;font-weight:700}
+.ch2 th{text-align:right;padding:6px 8px}.ch2 th:first-child{text-align:left}
+.ch2 td:last-child,.ch2 th:last-child{text-align:left}
+.ch2 tr.ref td{color:#777;background:#fafafa}
+.ch2 .st{font-size:14px}
+.ob2{display:flex;align-items:flex-end;gap:10px;height:230px;margin-top:8px;border-bottom:2px solid #ddd}
+.ob2>div{flex:1;text-align:center}
+.ob2 .bx{background:#9a9a9a;border-radius:5px 5px 0 0;color:#fff;font-weight:700;font-size:15px;padding-top:5px}
+.ob2 .bx.hi{background:#F04C54}
+.ob2 .m{font-size:14px;color:#666;margin-top:4px}
+.pb{margin-top:14px}
+.pb .r{display:grid;grid-template-columns:130px 620px 140px 150px 1fr;align-items:center;height:60px;border-bottom:1px solid #eee}
+.pb .r.h{height:auto;padding-bottom:8px;border-bottom:2px solid #ddd;font-size:14px;color:#777;font-weight:600;align-items:end}
+.pb .n{font-size:20px;font-weight:700}
+.pb .v{font-size:17px;text-align:right;padding-right:14px}
+.pb .ar{position:relative;height:60px}
+.pb .zero{position:absolute;left:260px;top:0;bottom:0;border-left:2px solid #231F20}
+.pb .bar{position:absolute;top:15px;height:30px;border-radius:3px}
+.pb .bar.p{background:#1e7b3c}.pb .bar.m{background:#F04C54}
+.pb .lab{position:absolute;top:18px;font-size:17px;font-weight:700;white-space:nowrap}
+.pb .dia{position:absolute;top:22px;width:16px;height:16px;background:#231F20;transform:translateX(-8px) rotate(45deg);border:2px solid #fff}
+.pb .cir{position:absolute;top:21px;width:18px;height:18px;border-radius:50%;border:3px solid #9a9a9a;background:#fff;transform:translateX(-9px)}
+.pb .ax{position:absolute;top:-2px;font-size:13px;color:#5F6066;transform:translateX(-50%)}
+
+</style><link rel="stylesheet" href="../assets/brand.css"><style>html,body{margin:0!important;background:#fff!important;overflow:hidden}.s{margin:0!important;transform-origin:0 0}</style>
+<script>
+(function(){function show(){var k=parseInt((location.hash||'#1').slice(1))||1;var ss=document.querySelectorAll('.s');
+ss.forEach(function(s,i){s.style.display=(i==k-1)?'':'none'});var s=ss[k-1];if(!s)return;
+var sc=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='scale('+sc+')';}
+addEventListener('hashchange',show);addEventListener('resize',show);addEventListener('DOMContentLoaded',show);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+var m=h.match(/^https:\/\/slide\.invalid\/(\d+)/);if(m){e.preventDefault();parent.postMessage({go:+m[1]},'*');return;}
+if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener';}});})();
+</script></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg5g" x1="0" x2="1"><stop offset="0" stop-color="#F04C54"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+<symbol id="mk5" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="url(#lg5g)"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="url(#lg5g)" opacity=".85"/></symbol>
+<symbol id="mk5w" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="#fff"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="#fff" opacity=".8"/></symbol></defs></svg>
+<section class="s res r2big"><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 3 · DETAILS · QUESTION 1 · FIVE FINDINGS IN DETAIL</div>
+<h1>Channels move more money than the funnel</h1>
+<div class="sub">Mar–Jul 2026 (clean window), task data. August is not mature yet, so trends only</div>
+<table class="c5" style="margin-top:12px">
+<tr><th></th><th>What I see</th><th>Why it matters</th><th>Decision</th></tr>
+<tr><td>1</td><td><b>A paid activation costs ₱357 (ASA) to ₱880 (affiliates)</b> — a 2.5× gap</td><td>The same budget in the best channels buys more lines</td><td class="dec">Grow ASA after the incrementality test; move part of Meta Android to ASA; halve affiliates</td></tr>
+<tr><td>2</td><td><b>56% of activations have no paid source</b>, but organic fell by July <b>−20%</b>: 444 → ≈350 installs a day</td><td>If organic does not recover, ads alone cannot hit the plan</td><td class="dec">By Dec 31 I check app store, brand search, season. If brand fell, I restore brand spend</td></tr>
+<tr><td>3</td><td><b>LTV (revenue per customer) cannot be computed directly</b>. Risk-adjusted payback: ASA from 1.07% of spend, affiliates from 5.1%</td><td>At 1.9%, only ASA pays back risk-adjusted</td><td class="dec">Revenue per ₱ of spend is my question #1 to Salmon</td></tr>
+<tr><td>4</td><td><b>KYC is the second-largest loss (≈₱210k a month):</b> 53% of paid users pass vs 61% of organic</td><td>Part of the gap may be the audience</td><td class="dec">Backlog: one-pass KYC; Exp. 2: offer to the own base</td></tr>
+<tr><td>5</td><td><b>A cheap customer is not always a good one.</b> TikTok: approval 28%, FPD 7.3%. ASA: FPD 2.0%, first-month spend 2–4× higher</td><td>Cost without quality misleads</td><td class="dec">I count the cost of a good customer, not of an install</td></tr>
+</table>
+<div class="take"><b>My first question to Salmon is revenue per line.</b> In the funnel I fix the entry (Exp. 1); KYC with its 8&nbsp;pp gap is the next test.</div>
+<div class="foot">Cost data × Conversions data, monthly BSP FX rate; excl. May 5–24 for ASA, Meta iOS (iOS outage), Jul 1–14 for retargeting (no spend), Jul 20–26 for display (pause): <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T3 Windows &amp; cleaning”. Payback: Line Usage, March cohort; risk: First Payment Defaults. August immature; Unknown up 4× (audit, slides 48–49), some may be paid.</div>
+</section><section class="s main "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 3 · QUESTION 1 · THE EVIDENCE</div>
+<h1>ASA is best on cost and quality</h1>
+<div class="two" style="grid-template-columns:1fr 330px;gap:34px;margin-top:20px">
+<div><table class="ch2"><tr><th>Channel</th><th>Cost per activation</th><th>Approval</th><th>Spend, month 1</th><th>First payment default</th><th>Plan</th></tr><tr class=""><td>ASA</td><td class="good">₱357</td><td class="good">44.5%</td><td class="good">₱38k</td><td class="good">2.0%</td><td><span class="st plan">grow after incrementality test</span></td></tr><tr class=""><td>TikTok</td><td class="">₱477</td><td class="bad">27.6%</td><td class="bad">₱10k</td><td class="bad">7.3%</td><td><span class="st back">hold, test incrementality</span></td></tr><tr class=""><td>Google</td><td class="">₱536</td><td class="">38.1%</td><td class="">₱17k</td><td class="bad">5.3%</td><td><span class="st back">hold, check</span></td></tr><tr class=""><td>Meta</td><td class="">₱605</td><td class="bad">32.5%</td><td class="">₱13k</td><td class="">3.3%</td><td><span class="st back">don’t grow; part of Android to ASA</span></td></tr><tr class=""><td>Affiliates</td><td class="bad">₱880</td><td class="bad">30.4%</td><td class="">₱13k</td><td class="">4.2%</td><td><span class="st" style="background:#fdeceb;color:#b8392f">cut by half</span></td></tr><tr class="ref"><td>Organic</td><td class="">—</td><td class="">38.7%</td><td class="">₱15k</td><td class="">2.5%</td><td>—</td></tr><tr class="ref"><td>Referrals</td><td class="">—</td><td class="">42.7%</td><td class="">₱8k</td><td class="">3.5%</td><td>—</td></tr></table>
+<div class="note" style="margin-top:10px">Green: better than the rest; red: worse. Grey rows: free channels for comparison</div></div>
+<div><h3 style="font-size:16px;margin-bottom:4px">Organic: installs a day</h3><div class="ob2"><div><div class="bx " style="height:190px">476</div><div class="m">Mar</div></div><div><div class="bx " style="height:177px">443</div><div class="m">Apr</div></div><div><div class="bx " style="height:165px">413</div><div class="m">May</div></div><div><div class="bx " style="height:198px">495</div><div class="m">Jun</div></div><div><div class="bx hi" style="height:142px">355</div><div class="m">Jul</div></div><div><div class="bx hi" style="height:138px;opacity:.45">346</div><div class="m">Aug*</div></div></div>
+<div class="note" style="margin-top:10px">Mar–May 444 → Jul ≈350: −20%. June is inflated by a Jun 22–28 spike. Brand search fell too (Mar–May → Jul: −32% impressions), but its peso spend was also cut by 31%. I will check why organic fell (slide 43). *August is immature: a signal only.</div></div>
+</div>
+<div class="take"><b>TikTok is cheaper than Meta, but its customers are worse.</b> So I compare channels by risk-adjusted payback (next slide)</div>
+<div class="foot">Mar–Jul (clean window): excl. iOS outage days, missing retargeting spend and the display pause on Jul 20–26. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T3 Channels” and “T3 Organic”.</div>
+</section><section class="s main "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 3 · QUESTION 1 · LINE PAYBACK</div>
+<h1>Only ASA pays back in 6 months</h1>
+<div class="sub">Revenue at 1.9% of card spend − cost per activation − missed first payments (risk)</div>
+<div class="pb"><div class="r h"><div>Channel</div><div style="position:relative;height:20px"><span class="ax" style="left:60px;top:0">−₱1,000</span><span class="ax" style="left:160px;top:0">−₱500</span><span class="ax" style="left:260px;top:0">0</span><span class="ax" style="left:360px;top:0">+₱500</span><span class="ax" style="left:460px;top:0">+₱1,000</span><span class="ax" style="left:560px;top:0">+₱1,500</span></div><div style="text-align:right;padding-right:14px">Line spend, 6 mo</div><div style="text-align:right;padding-right:14px">Risk: FPD per activation</div><div>Risk-adjusted payback from</div></div><div class="r"><div class="n">ASA</div><div class="ar"><div class="zero"></div><div class="bar p" style="left:260px;width:170px"></div><span class="lab" style="left:438px;color:#1e7b3c">+₱849</span><div class="cir" style="left:578px"></div><div class="dia" style="left:553px"></div></div><div class="v">₱102k</div><div class="v">₱740</div><div class="v" style="text-align:left;font-weight:700;color:#1e7b3c">1.07%</div></div><div class="r"><div class="n">Google</div><div class="ar"><div class="zero"></div><div class="bar m" style="left:163px;width:97px"></div><span class="lab" style="right:465px;color:#b8392f">−₱483</span><div class="cir" style="left:324px"></div><div class="dia" style="left:218px"></div></div><div class="v">₱45k</div><div class="v">₱802</div><div class="v" style="text-align:left;font-weight:700;color:#b8392f">2.97%</div></div><div class="r"><div class="n">Meta</div><div class="ar"><div class="zero"></div><div class="bar m" style="left:187px;width:73px"></div><span class="lab" style="right:441px;color:#b8392f">−₱364</span><div class="cir" style="left:271px"></div><div class="dia" style="left:229px"></div></div><div class="v">₱35k</div><div class="v">₱416</div><div class="v" style="text-align:left;font-weight:700;color:#b8392f">2.95%</div></div><div class="r"><div class="n">TikTok</div><div class="ar"><div class="zero"></div><div class="bar m" style="left:128px;width:132px"></div><span class="lab" style="right:500px;color:#b8392f">−₱661</span><div class="cir" style="left:263px"></div><div class="dia" style="left:159px"></div></div><div class="v">₱26k</div><div class="v">₱678</div><div class="v" style="text-align:left;font-weight:700;color:#b8392f">4.44%</div></div><div class="r"><div class="n">Affiliates</div><div class="ar"><div class="zero"></div><div class="bar m" style="left:87px;width:173px"></div><span class="lab" style="right:541px;color:#b8392f">−₱867</span><div class="cir" style="left:187px"></div><div class="dia" style="left:119px"></div></div><div class="v">₱27k</div><div class="v">₱504</div><div class="v" style="text-align:left;font-weight:700;color:#b8392f">5.09%</div></div></div>
+<div class="lg" style="margin-top:12px"><span><i style="width:22px;height:14px;background:#1e7b3c;border-radius:2px"></i><i style="width:22px;height:14px;background:#F04C54;border-radius:2px"></i>base 1.9%, risk-adjusted</span><span><i style="width:13px;height:13px;background:#231F20;transform:rotate(45deg)"></i>2.5%, risk-adjusted</span><span><i style="width:15px;height:15px;border-radius:50%;border:3px solid #9a9a9a"></i>1.9%, no risk</span></div>
+<div style="font-size:15.5px;line-height:1.4;margin-top:10px;color:#231F20"><b>Over 12 months</b> (retention −10% a month after month 5), risk-adjusted at 1.9%: ASA +₱1,792, Meta −₱72, Google −₱179, TikTok −₱456. Meta and Google are near zero, so I hold Meta rather than cut deeper; I check retention before deciding</div>
+<div class="take">Google, Meta, TikTok: near zero without risk, negative with it. I don’t grow them. <b>Affiliates lose money at 1–2.5%</b></div>
+<div class="foot">1.9% is my estimate of Salmon’s revenue on spend before losses: revolving interest plus a share of MDR (the merchant’s card fee). I subtract losses separately as the channel’s missed first payments (FPD); I don’t subtract funding. Spend: Line Usage, March cohort; cost: Mar–Jul. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T3 Payback”, “Economics”.</div>
+</section>
+</body></html>

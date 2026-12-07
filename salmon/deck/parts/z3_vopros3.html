@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Task 3, Question 3 — where to invest, cut, test</title>
+<style>
+
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#eee;color:#231F20}
+.s{width:1280px;height:720px;background:#fff;margin:0 auto 24px;padding:40px 56px 34px;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.k{font-size:14px;color:#F04C54;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;font-weight:700;max-width:1160px}
+.sub{font-size:17px;color:#555;margin-top:8px}
+.foot{position:absolute;left:56px;right:56px;bottom:12px;font-size:11.5px;color:#5F6066;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;color:#5F6066;letter-spacing:.03em;font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;vertical-align:bottom}
+td{font-size:14.5px;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.3}
+span.sm{font-size:12.5px;color:#777}
+.grp td{background:#fafafa;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#F04C54;padding:6px 8px}
+.grp.g2 td{color:#8a6200}.grp.g3 td{color:#666}
+.ok{color:#1e7b3c;font-weight:700}.no{color:#5F6066}.half{color:#8a6200;font-weight:700}
+.take{margin-top:auto;margin-bottom:18px;background:#231F20;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.4}
+.take b{color:#FF8A8F}
+.two{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:18px}
+.crit h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-bottom:7px;font-size:14px}
+.bar .l{width:170px}
+.bar .b{height:16px;background:#F04C54;border-radius:3px;margin-right:6px}
+.bar .b.g{background:#999}
+.note{font-size:12.5px;color:#777;margin:4px 0 14px}
+td.good{background:#e9f6ed}td.bad{background:#fdeceb}
+.cmp td{font-size:13px;padding:4px 6px;line-height:1.25}
+.cmp td:first-child{font-weight:600}
+.jt td{font-size:12.5px;padding:5px 6px}
+.jt td.blk{color:#b8392f}
+.jt td:first-child{font-weight:700;width:150px}
+.own td{background:#F5F7F9;color:#444}
+.t1 td{font-size:13px;padding:3px 8px;line-height:1.25}
+.t1 .grp td{padding:4px 8px;font-size:11.5px}
+.t1 span.sm{font-size:11.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.kpi{background:#F5F7F9;border-radius:14px;padding:14px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:#231F20;line-height:1.1}
+.kpi .v small{font-size:16px;color:#777;font-weight:600}
+.kpi .t{font-size:14.5px;margin-top:6px;line-height:1.3}
+.kpi .src{font-size:11.5px;color:#5F6066;margin-top:6px}
+.kpi.red{background:#fdeeed}.kpi.green{background:#e9f6ed}
+.fun{margin-top:16px}
+.fr{display:grid;grid-template-columns:330px 1fr 300px;gap:14px;align-items:center;margin-bottom:9px}
+.fr .lab{font-size:14.5px;font-weight:600;line-height:1.25}
+.fr .lab span{display:block;font-weight:400;font-size:12px;color:#777}
+.fr .barw{height:34px;background:#f3f3f4;border-radius:6px;position:relative}
+.fr .bb{height:34px;border-radius:6px;background:#F04C54;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
+.fr .bb.grey{background:#9a9a9a}.fr .bb.dark{background:#231F20}
+.fr .basis{font-size:12px;color:#666;line-height:1.3}
+.tac td{font-size:12.5px;padding:5px 6px}
+.tac td:first-child{font-weight:700;width:140px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.st.plan{background:#e3f4e8;color:#1e7b3c}.st.back{background:#fff4d6;color:#8a6200}.st.msg{background:#eee;color:#555}
+
+.sc td{font-size:12.5px;padding:5px 6px;vertical-align:top}
+.sc td:first-child{font-weight:700;width:175px}
+.dot{color:#F04C54;letter-spacing:1px;font-size:13px}
+.pri{display:inline-block;font-weight:700;font-size:12px;border-radius:12px;padding:2px 8px;background:#F04C54;color:#fff}
+.pri.p2{background:#f08a82}.pri.p3{background:#bbb}
+.no td{color:#5F6066;font-size:12px;padding:3px 6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.card{border-radius:14px;padding:14px 16px;background:#F5F7F9;font-size:12.5px;line-height:1.35}
+.card.c1{background:#fdeeed}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .who{color:#555;margin-bottom:8px;font-size:12.5px}
+.card dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px}
+.card dt{color:#5F6066;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding-top:1px}
+.card dd{margin:0}
+.card .why{margin-top:10px;padding-top:8px;border-top:1px solid #ddd;font-weight:600}
+
+.seg td{font-size:12px;padding:4px 5px;vertical-align:top;line-height:1.25}
+.seg td:first-child{font-weight:700;width:150px}
+.seg th{font-size:10.5px;padding:4px 5px}
+.chan td{font-size:14px;padding:6px 8px;text-align:right}
+.chan td:first-child{text-align:left;font-weight:600}
+.chan th{text-align:right}.chan th:first-child{text-align:left}
+.hl td{background:#e9f6ed}.lo td{background:#fdeceb}
+
+.c5 td{font-size:14px;padding:8px 8px}
+.c5 td:first-child{font-weight:800;color:#F04C54;width:30px;font-size:18px}
+.c5 td.dec{font-weight:600;width:250px}
+.ch td,.ch th{text-align:center}.ch td:first-child,.ch th:first-child{text-align:left;font-weight:700}
+.ch td{font-size:14px;padding:7px 6px}
+.ch tr.ref td{color:#666;background:#fafafa}
+.ob{display:flex;align-items:flex-end;gap:12px;height:210px;margin-top:10px;border-bottom:2px solid #ddd}
+.ob div{flex:1;text-align:center;font-size:13px}
+.ob .bx{background:#9a9a9a;border-radius:5px 5px 0 0;color:#fff;font-weight:700;font-size:13px;padding-top:4px}
+.ob .bx.hi{background:#F04C54}
+.ob .m{font-size:12.5px;color:#666;margin-top:4px}
+.mk{font-weight:700}
+.bar{white-space:nowrap}.t1 td:last-child{white-space:nowrap;text-align:right}
+
+.dec td{font-size:12.5px;padding:3px 7px;line-height:1.22}.dec th{padding:4px 7px}
+.dec td.c{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:12px;padding:2px 9px;white-space:nowrap}
+.tag.up{background:#e3f4e8;color:#1e7b3c}.tag.down{background:#fdeceb;color:#b8392f}.tag.hold{background:#fff4d6;color:#8a6200}.tag.dig{background:#e8eefc;color:#2f55b8}
+.num{text-align:right;white-space:nowrap}
+.re td{font-size:14px;padding:7px 8px}
+.re tr.tot td{font-weight:700;border-top:2px solid #231F20}
+.side{background:#F5F7F9;border-radius:14px;padding:14px 18px;font-size:14px;line-height:1.4}
+.side h3{font-size:15px;margin-bottom:6px}
+.dg td{font-size:14.5px;padding:9px 8px;line-height:1.32}
+.dg td:first-child{font-weight:700;width:30px;color:#F04C54;font-size:16px}
+
+.rg td{font-size:12.3px;padding:3px 7px;line-height:1.22}
+.rg th{padding:4px 7px}
+.rg .grp td{font-size:11px;padding:4px 7px}
+.rb td{font-size:12.8px;padding:5px 7px;line-height:1.26}
+.yes{color:#b8392f;font-weight:700}.nn{color:#5F6066}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{border:1px solid #e3e3e6;border-radius:12px;padding:9px 13px;font-size:12.2px;line-height:1.3}
+.card h3{font-size:14.5px;margin-bottom:5px}
+.card .row{display:grid;grid-template-columns:78px 1fr;gap:6px;margin-top:4px}
+.card .lb{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.lb.f{color:#555}.lb.t{color:#2f55b8}.lb.d{color:#1e7b3c}
+.card ol{margin-left:15px}.card ol li{margin-bottom:1px}
+.tt td{font-size:12.3px;padding:5px 7px;line-height:1.26}
+.tt td:first-child{font-weight:700;width:170px}
+.tt th.f{color:#555}.tt th.t{color:#2f55b8}.tt th.d{color:#1e7b3c}
+
+.rk td{font-size:13px;padding:4px 7px;text-align:right;vertical-align:middle}.rk td:first-child{text-align:left;font-weight:600;line-height:1.15}.rk th{text-align:right;font-size:11px}.rk th:first-child{text-align:left}.rk .sm{font-weight:400}
+.mo td{font-size:13.5px;padding:5px 8px;text-align:right}.mo td:first-child{text-align:left;font-weight:600}.mo th{text-align:right}.mo th:first-child{text-align:left}
+.bx3{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}.bx3 .card{font-size:14.5px;line-height:1.45}.bx3 li{margin-bottom:5px}.bx3 .card h2{font-size:16px;margin-bottom:6px}.bx3 ol,.bx3 ul{padding-left:18px}.odd{display:inline-block;background:#fff4d6;color:#8a6200;font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;margin-left:4px;white-space:nowrap;vertical-align:middle;line-height:1.4}
+/* v4 */
+.foot{font-size:13px;color:#8a8a8a;line-height:1.3;bottom:10px}
+.s.res .k{color:#5F6066}.s.res .k b{color:#F04C54;font-weight:700}
+.s.res th{font-size:13px}
+.s.main th{font-size:14px;text-transform:none;letter-spacing:0;color:#777}
+.s.main .take{font-size:18px;line-height:1.4;padding:14px 20px}
+.s.main .sub{font-size:18px}
+.s.main .note{font-size:16px;color:#666}
+.lg{display:flex;gap:22px;font-size:15px;color:#555;align-items:center;flex-wrap:wrap}
+.lg i{display:inline-block;vertical-align:middle;margin-right:6px}
+
+
+.dec2 td{font-size:15px;padding:6px 8px;line-height:1.25;vertical-align:middle}
+.dec2 td.c{font-weight:700;white-space:nowrap}
+.dec2 th{padding:6px 8px}
+.dec2 .tag{font-size:14px}
+.dec2 td.why{font-size:14.5px;color:#444}
+.re td{font-size:14.5px;padding:7px 8px;line-height:1.3}
+.side{font-size:14.5px}
+.dg td{font-size:14px;padding:8px 8px;line-height:1.32}
+
+</style><link rel="stylesheet" href="../assets/brand.css"><style>html,body{margin:0!important;background:#fff!important;overflow:hidden}.s{margin:0!important;transform-origin:0 0}</style>
+<script>
+(function(){function show(){var k=parseInt((location.hash||'#1').slice(1))||1;var ss=document.querySelectorAll('.s');
+ss.forEach(function(s,i){s.style.display=(i==k-1)?'':'none'});var s=ss[k-1];if(!s)return;
+var sc=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='scale('+sc+')';}
+addEventListener('hashchange',show);addEventListener('resize',show);addEventListener('DOMContentLoaded',show);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+var m=h.match(/^https:\/\/slide\.invalid\/(\d+)/);if(m){e.preventDefault();parent.postMessage({go:+m[1]},'*');return;}
+if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener';}});})();
+</script></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg5g" x1="0" x2="1"><stop offset="0" stop-color="#F04C54"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+<symbol id="mk5" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="url(#lg5g)"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="url(#lg5g)" opacity=".85"/></symbol>
+<symbol id="mk5w" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="#fff"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="#fff" opacity=".8"/></symbol></defs></svg>
+<section class="s main "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 3 · QUESTION 3 · WHERE TO INVEST, CUT, TEST</div>
+<h1>I grow only ASA</h1>
+<table class="dec2" style="margin-top:14px"><tr><th>Campaign</th><th class="num">Next customer (rough)</th><th class="num">Spend per ₱1 of ads</th><th>Decision</th><th>Why</th></tr><tr style="background:#f3faf5"><td class="c">ASA main</td><td class="num">₱292</td><td class="num">₱106</td><td><span class="tag up">+₱55k in +20% steps</span></td><td class="why">After the Dec 8–21 incrementality test: iOS installs by Dec 22, activations by Jan 5</td></tr><tr style="background:transparent"><td class="c">Meta Android</td><td class="num">₱570</td><td class="num">₱21</td><td><span class="tag down">₱55k to ASA</span></td><td class="why">Average ₱621 is 1.7× ASA (₱357), +61% since March; next customer ₱570 vs ₱292</td></tr><tr style="background:transparent"><td class="c">Affiliates (CPA)</td><td class="num">₱902</td><td class="num">₱15</td><td><span class="tag down">halve, keep the best</span></td><td class="why">Worst return and retention (41%)</td></tr><tr style="background:transparent"><td class="c">moloco ⚠</td><td class="num">₱3,331*</td><td class="num">₱10</td><td><span class="tag down">pause</span></td><td class="why">6× the average; Unknown jumped on Aug 6, before moloco. Attribution audit first</td></tr><tr style="background:transparent"><td class="c">Brand search</td><td class="num">₱636</td><td class="num">₱36</td><td><span class="tag dig">hold, switchback</span></td><td class="why">May claim users who would have come anyway</td></tr><tr style="background:transparent"><td class="c">Meta retargeting</td><td class="num">₱541</td><td class="num">₱25</td><td><span class="tag dig">hold, holdout</span></td><td class="why">Daily spend +15%; incrementality unproven</td></tr><tr style="background:transparent"><td class="c">Google PMax</td><td class="num">₱1,235 (672–7,594)</td><td class="num">₱30</td><td><span class="tag dig">hold, check delinquency</span></td><td class="why">Getting pricier (+32%); Google delinquency 5.3%</td></tr><tr style="background:transparent"><td class="c">TikTok, 2 campaigns</td><td class="num">₱866–1,247</td><td class="num">₱19–21</td><td><span class="tag hold">hold, test incrementality</span></td><td class="why">Worst delinquency (7.3%); platform rules unclear</td></tr><tr style="background:transparent"><td class="c">Meta iOS · Google display</td><td class="num">₱569–816</td><td class="num">₱22–25</td><td><span class="tag hold">hold</span></td><td class="why">Next customer is costly or data is thin</td></tr></table>
+<div class="take"><b>I invest where the next customer is cheaper and spends more.</b> I start ASA steps if the test confirms incrementality: iOS installs by Dec 22, activations by Jan 5</div>
+<div class="foot">Next customer is a rough estimate (regression of daily activations on spend within a month); I decide on average cost and the incrementality test. * moloco: 22 days of August, immature. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T3 Decisions”, “T3 Marginal CAC”.</div>
+</section><section class="s res "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 3 · DETAILS · QUESTION 3 · HOW MUCH MONEY AND WHAT IT BUYS</div>
+<h1>I save ₱233k a month</h1>
+<div class="sub">One month after reallocation. Live formulas in the Spreadsheet; next-customer cost is a rough regression estimate (“T3 Marginal CAC”)</div>
+<div style="display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:16px">
+<table class="re">
+<tr><th style="width:290px">Action</th><th style="text-align:right">Budget/mo</th><th style="text-align:right">Next customer</th><th style="text-align:right">Customers</th><th style="text-align:right">Spend, month 1</th></tr>
+<tr><td><b>ASA</b> +40%: +20% steps every 2 weeks, the first after the Dec 8–21 incrementality test (decision on Dec 22 on iOS installs)</td><td class="num" style="color:#1e7b3c">+₱55k</td><td class="num">₱362**</td><td class="num">+152</td><td class="num">+₱5.8M</td></tr>
+<tr><td><b>Meta Android</b> −16%: drop the most expensive days and placements</td><td class="num" style="color:#b8392f">−₱55k</td><td class="num">₱570</td><td class="num">−96</td><td class="num">−₱1.3M</td></tr>
+<tr><td><b>Affiliates</b> halved: keep the best partners</td><td class="num" style="color:#b8392f">−₱64k</td><td class="num">₱902</td><td class="num">−71</td><td class="num">−₱0.9M</td></tr>
+<tr><td><b>moloco</b> paused until attribution is checked<span class="odd">⚠ slide 48</span></td><td class="num" style="color:#b8392f">−₱169k</td><td class="num">₱2,156</td><td class="num">−78</td><td class="num">−₱2.7M</td></tr>
+<tr class="tot"><td>Total</td><td class="num">−₱233k</td><td></td><td class="num">−94 (−6%; excl. moloco −16, −1%***)</td><td class="num">+₱0.9M</td></tr>
+</table>
+<div class="side">
+<h3>Why fewer customers is fine</h3>
+I lose costly customers who spend ₱13–35k and gain ASA customers who spend ₱38k. Revenue on month-1 spend: <b>+₱16k</b> at 1.9% (<span style="white-space:nowrap">+₱21k</span> at 2.5%).
+<h3 style="margin-top:12px">Where the savings go</h3>
+To a reserve for the checks on slide 47 and the Task 2 experiments. Not back into ads until the checks answer.
+<h3 style="margin-top:12px">Stop rules</h3>
+If the test does not confirm ASA incrementality, no +40%. If the next ASA customer costs over <b>₱450</b>, I roll back the step.
+</div>
+</div>
+<div class="take">The reallocation risk is <b>ASA volume</b>: +40% means ≈₱6.2k a day, and ASA had only a few such days (max ₱7.1k). So I go in steps with a stop rule</div>
+<div class="foot">** Top of the 90% interval (at the mean ₱292: +188). *** −16 of 1,617 paid activations in July; moloco didn’t run in July. moloco: August, ₱120k for 22 days at a monthly run rate; ₱3,331 for 36 activations, ₱2,156 maturity-adjusted; spend per line Mar–Jul, moloco August (immature). <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T3 Reallocation” (rate: “Economics”!B1).</div>
+</section><section class="s res "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 3 · DETAILS · QUESTION 3 · WHAT TO DIG INTO</div>
+<h1>Five questions worth ₱354k a month</h1>
+<table class="dg" style="margin-top:18px">
+<tr><th></th><th>Question</th><th>What I see in the data</th><th>Which decision depends on it</th><th>How to check, how long</th></tr>
+<tr><td>1</td><td><b>Are brand and retargeting incremental?</b></td><td>Retargeting: +15% a day, ₱117k in August; brand ₱24k</td><td>Whether to cut brand and retargeting (₱141k a month)</td><td>Brand switchback; 20% retargeting audience holdout · 2–4 weeks</td></tr>
+<tr><td>2</td><td><b>What is behind the “Unknown” growth?</b></td><td>≈85 installs a day on Aug 1–5, a step to ≈270 on Aug 6, before moloco; ≈330 after Aug 10</td><td>Whether activation costs are right; whether to bring moloco back (≈₱169k a month)</td><td>Attribution audit: SKAN, postbacks · 1–2 weeks</td></tr>
+<tr><td>3</td><td><b>Why did “Bring a Friend” approval drop?</b></td><td>43% before Aug 10, 19% after; activations a day 15.9 → 3.2</td><td>Fix the channel (≈330 customers a month) or change the bonus</td><td>Ask the risk team · 1 week</td></tr>
+<tr><td>4</td><td><b>How much does ASA add over organic?</b></td><td>Some App Store credit searchers would find Salmon anyway</td><td>Whether to grow ASA by +40% (+₱55k)</td><td>Switchback Dec 8–21 · ≈₱30k; decision on Dec 22 on iOS installs</td></tr>
+<tr><td>5</td><td><b>Why is Google delinquency 5.3%?</b></td><td>2.7× ASA; PMax next customer ≈₱1,235 (672–7,594)</td><td>Grow PMax or cut Google (₱44k excl. brand)</td><td>Delinquency by campaign; PMax ±30% budget · 4 weeks</td></tr>
+</table>
+<div class="take">Until I have answers, <b>I hold brand, retargeting and Google as they are</b></div>
+<div class="foot">August is immature: these are signals. At stake ≈₱354k: brand and retargeting ₱141k, moloco ≈₱169k, PMax and display ₱44k. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T3 Dig deeper”.</div>
+</section>
+</body></html>

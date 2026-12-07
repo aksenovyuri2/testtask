@@ -1,0 +1,228 @@
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/onest_400_cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/onest_400_cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/onest_400_latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/onest_400_latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest_500_cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest_500_cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest_500_latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest_500_latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/onest_600_cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/onest_600_cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/onest_600_latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/onest_600_latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest_700_cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest_700_cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest_700_latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest_700_latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/onest_800_cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/onest_800_cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/onest_800_latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/onest_800_latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/onest_900_cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/onest_900_cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/onest_900_latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Onest';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/onest_900_latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+/* ===== Salmon brand layer v5 ===== */
+body{font-family:Onest,Inter,sans-serif!important;color:#231F20}
+.s{font-family:Onest,Inter,sans-serif}
+.k{display:inline-block;align-self:flex-start;background:#2B1A4F;color:#fff!important;border-radius:999px;padding:5px 13px 5px;font-size:12px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;line-height:1.3}
+.s.res .k,.s.rz .k{background:#ECE8F3;color:#2B1A4F!important}
+h1{font-weight:700;letter-spacing:-.022em;color:#231F20}
+h1 em,h1 .r5{font-style:normal;color:#F04C54}
+.take{background:#000!important;border-radius:18px!important;font-weight:500}
+.take b{color:#FF8A8F!important}
+.lg5{position:absolute;right:56px;top:36px;display:flex;align-items:center;gap:7px;font-weight:700;font-size:19px;letter-spacing:-.03em;color:#231F20;z-index:5}
+.lg5 svg{width:22px;height:19px}
+.st,.pri{border-radius:999px}
+.kpi,.an,.bg,.card,.cd{border-radius:18px}
+/* резюме частей */
+.s.sum5{background:#F5F7F9}
+.sum5 .bg,.sum5 .an,.sum5 .kpi,.sum5 .card{background:#fff}
+.sum5 .ndl,.sum5 .nd{background:#fff;border-radius:14px}
+.sum5 .bg .v,.sum5 .kpi .v{color:#F04C54;letter-spacing:-.03em}
+.sum5 .bg:nth-child(2){background:linear-gradient(160deg,#D24B4C 0%,#E65E56 45%,#F08A74 100%);color:#fff}
+.sum5 .bg:nth-child(2) *{color:#fff!important}
+/* разделитель резерва — промо */
+.s.promo{background:#F04C54;color:#fff}
+.promo .k{background:rgba(255,255,255,.25)}
+.promo h1{color:#fff;font-size:84px!important;font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.95!important}
+.promo td{color:#fff;border-color:rgba(255,255,255,.35)!important}
+.promo td .a{color:rgba(255,255,255,.92)!important}
+.promo td.n{color:#231F20!important}
+.promo td.sl{color:#fff!important;font-weight:700}
+.promo .lg5{color:#fff}
+/* обложка */
+.s.cov5{background:linear-gradient(180deg,#D24B4C 0%,#E65E56 22%,#ED7F6F 48%,#FCAD93 74%,#FDD3B5 100%);color:#fff;padding:40px 56px 34px}
+.cov5 .top{display:flex;justify-content:space-between;align-items:center}
+.cov5 .tg{border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#B8323A}
+.cov5 h1{font-size:80px;margin-top:64px;max-width:780px;color:#fff;line-height:1.06;letter-spacing:-.03em}
+.cov5 .lead{font-size:23px;font-weight:500;margin-top:24px;max-width:780px;line-height:1.38}
+.cov5 .row{display:flex;gap:12px;margin-top:32px}
+.cov5 .btn{border-radius:999px;padding:13px 26px;font-size:17px;font-weight:600}
+.cov5 .btn.w{background:#fff;color:#231F20}.cov5 .btn.o{background:#B8323A;border:1.5px solid #B8323A}
+.cov5 .bot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;color:#231F20}
+.cov5 .bot b{font-size:21px}.cov5 .bot span{font-size:15px;color:rgba(35,31,32,.75)}
+.cov5 .bot .n{font-size:11.5px;max-width:540px;text-align:right;color:rgba(35,31,32,.62);line-height:1.35}
+.cov5 .card3d{position:absolute;right:70px;top:120px;width:330px;height:208px;border-radius:22px;transform:rotate(-8deg);background:linear-gradient(135deg,#e8464d,#c9303a);box-shadow:0 30px 60px rgba(120,20,20,.35);overflow:hidden}
+.cov5 .card3d::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px)}
+.cov5 .card3d .cl{position:absolute;left:24px;top:20px;font-size:40px;font-weight:700;letter-spacing:-.03em;background:linear-gradient(90deg,#ffd36b,#ff9a8a,#8be0d0);-webkit-background-clip:text;color:transparent}
+.cov5 .card3d .chip{position:absolute;left:26px;top:96px;width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#f2dfb0,#c9a860)}
+.s:not(.cov5):not(.promo)::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#D24B4C,#E65E56 35%,#ED7F6F 65%,#FCAD93)}
+.cmp5 td,.cmp5 th{padding-top:3px!important;padding-bottom:3px!important;line-height:1.2!important}
+.cmp5 *{line-height:1.22!important}
+.cmp5 .take{padding-top:9px!important;padding-bottom:9px!important}
+/* ===== r1: читаемость (Д-1, Д-2) ===== */
+.s .foot{font-size:12.5px!important;color:#666!important}
+.cov5 .bot .n{font-size:12.5px;color:rgba(35,31,32,.78)}
+.s th{color:#5F6066!important}
+.s table.sc th,.s table.nt th,.s table.tt th,.s table.tac th,.s table.t1 th,.s table.ap th,.s table.jt th,.s table.cmp th,.s table.seg th{font-size:12.5px!important}
+.s table.sc td,.s table.nt td,.s table.tt td,.s table.tac td,.s table.t1 td,.s table.ap td,.s table.jt td,.s table.cmp td,.s table.mo2 td{font-size:14px!important}
+.s table .sm,.s span.sm{color:#666!important}
+.s .card dd,.s .card .why,.s .card .who,.s .card li,.s .card .row>div{font-size:14px!important}
+.s .card dt{font-size:12.5px!important;color:#666!important}
+.s .kpi .src,.s .note,.s .src{color:#666!important}
+.s .fr .lab span{color:#666!important}
+.s a{color:#F04C54!important;text-decoration:none}
+/* ===== r2: контраст мелкого красного (Д-2), плашка резерва (Д-4) ===== */
+.s .grp td,.s .dot,.s .an h3,.s .bg h3,.s .bc .lab,.s .pcard .lab,.s .ad .cap span,.s .a3 .who,.s .dg td:first-child,.s a{color:#B8323A!important}
+.s .k.kr{background:#EEEAF6!important;color:#2B1A4F!important}
+.s .k.kr b{color:inherit!important}
+.promo .k.kr{background:rgba(255,255,255,.25)!important;color:#fff!important}
+/* r2: разгруженные слайды резерва — крупнее кегль */
+.s.r2big table td{font-size:15.5px!important;line-height:1.3!important;padding-top:7px!important;padding-bottom:7px!important}
+.s.r2big table th{font-size:13px!important}
+.s.r2big .card li,.s.r2big .card .row>div{font-size:15px!important;line-height:1.32!important}
+.s.r2big .card h3{font-size:16.5px!important}
+.s.r2mid table td{font-size:14.5px!important;line-height:1.25!important;padding-top:4px!important;padding-bottom:4px!important}
+
+/* r3: ячейки таблиц не мельче 14px (Н-12) */
+.s table.cmp .sm,.s table.cmp span.sm{font-size:14px!important}
+
+/* r4: контраст и выноски */
+.sum5 .bg:nth-child(2){background:#B8323A!important}
+.s.promo{background:#B8323A}
+.promo td.n{color:#fff!important}
+.cov5 .lead{color:#231F20;font-weight:500}
+.zm{margin-top:6px;font-size:14px;line-height:1.3;background:#FFF1EE;border-left:3px solid #F04C54;border-radius:6px;padding:6px 9px;text-align:left;color:#231F20}
+.m10 .ph10.z{height:330px}
+.p40 .ph10{height:330px}

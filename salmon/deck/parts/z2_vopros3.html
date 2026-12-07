@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Task 2, Question 3 — two experiments</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#eee;color:#231F20}
+.s{width:1280px;height:720px;background:#fff;margin:0 auto 24px;padding:40px 56px 34px;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.k{font-size:14px;color:#F04C54;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;font-weight:700;max-width:1160px}
+.sub{font-size:17px;color:#555;margin-top:8px}
+.foot{position:absolute;left:56px;right:56px;bottom:12px;font-size:11.5px;color:#5F6066;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;color:#5F6066;letter-spacing:.03em;font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;vertical-align:bottom}
+td{font-size:14.5px;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.3}
+span.sm{font-size:12.5px;color:#777}
+.grp td{background:#fafafa;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#F04C54;padding:6px 8px}
+.grp.g2 td{color:#8a6200}.grp.g3 td{color:#666}
+.ok{color:#1e7b3c;font-weight:700}.no{color:#5F6066}.half{color:#8a6200;font-weight:700}
+.take{margin-top:auto;margin-bottom:18px;background:#231F20;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.4}
+.take b{color:#FF8A8F}
+.two{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:18px}
+.crit h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-bottom:7px;font-size:14px}
+.bar .l{width:170px}
+.bar .b{height:16px;background:#F04C54;border-radius:3px;margin-right:6px}
+.bar .b.g{background:#999}
+.note{font-size:12.5px;color:#777;margin:4px 0 14px}
+td.good{background:#e9f6ed}td.bad{background:#fdeceb}
+.cmp td{font-size:13px;padding:4px 6px;line-height:1.25}
+.cmp td:first-child{font-weight:600}
+.jt td{font-size:12.5px;padding:5px 6px}
+.jt td.blk{color:#b8392f}
+.jt td:first-child{font-weight:700;width:150px}
+.own td{background:#F5F7F9;color:#444}
+.t1 td{font-size:13px;padding:3px 8px;line-height:1.25}
+.t1 .grp td{padding:4px 8px;font-size:11.5px}
+.t1 span.sm{font-size:11.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.kpi{background:#F5F7F9;border-radius:14px;padding:14px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:#231F20;line-height:1.1}
+.kpi .v small{font-size:16px;color:#777;font-weight:600}
+.kpi .t{font-size:14.5px;margin-top:6px;line-height:1.3}
+.kpi .src{font-size:11.5px;color:#5F6066;margin-top:6px}
+.kpi.red{background:#fdeeed}.kpi.green{background:#e9f6ed}
+.fun{margin-top:16px}
+.fr{display:grid;grid-template-columns:330px 1fr 300px;gap:14px;align-items:center;margin-bottom:9px}
+.fr .lab{font-size:14.5px;font-weight:600;line-height:1.25}
+.fr .lab span{display:block;font-weight:400;font-size:12px;color:#777}
+.fr .barw{height:34px;background:#f3f3f4;border-radius:6px;position:relative}
+.fr .bb{height:34px;border-radius:6px;background:#F04C54;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
+.fr .bb.grey{background:#9a9a9a}.fr .bb.dark{background:#231F20}
+.fr .basis{font-size:12px;color:#666;line-height:1.3}
+.tac td{font-size:12.5px;padding:5px 6px}
+.tac td:first-child{font-weight:700;width:140px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.st.plan{background:#e3f4e8;color:#1e7b3c}.st.back{background:#fff4d6;color:#8a6200}.st.msg{background:#eee;color:#555}
+
+.sc td{font-size:12.5px;padding:5px 6px;vertical-align:top}
+.sc td:first-child{font-weight:700;width:175px}
+.dot{color:#F04C54;letter-spacing:1px;font-size:13px}
+.pri{display:inline-block;font-weight:700;font-size:12px;border-radius:12px;padding:2px 8px;background:#F04C54;color:#fff}
+.pri.p2{background:#f08a82}.pri.p3{background:#bbb}
+.no td{color:#5F6066;font-size:12px;padding:3px 6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.card{border-radius:14px;padding:14px 16px;background:#F5F7F9;font-size:12.5px;line-height:1.35}
+.card.c1{background:#fdeeed}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .who{color:#555;margin-bottom:8px;font-size:12.5px}
+.card dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px}
+.card dt{color:#5F6066;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding-top:1px}
+.card dd{margin:0}
+.card .why{margin-top:10px;padding-top:8px;border-top:1px solid #ddd;font-weight:600}
+
+.seg td{font-size:12px;padding:4px 5px;vertical-align:top;line-height:1.25}
+.seg td:first-child{font-weight:700;width:150px}
+.seg th{font-size:10.5px;padding:4px 5px}
+.chan td{font-size:14px;padding:6px 8px;text-align:right}
+.chan td:first-child{text-align:left;font-weight:600}
+.chan th{text-align:right}.chan th:first-child{text-align:left}
+.hl td{background:#e9f6ed}.lo td{background:#fdeceb}
+.v9{display:flex;justify-content:center;align-items:flex-start;gap:20px;margin-top:14px}
+.v9 .pc{width:260px}
+.v9 .ph9{width:260px;height:372px;background-size:260px auto;background-position:0 0;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+.v9 .cap{font-size:14.5px;line-height:1.3;color:#333;margin-top:6px;text-align:center}
+.v9 .flow{width:300px;font-size:15.5px;line-height:1.4;color:#333;background:#F5F7F9;border-radius:14px;padding:14px 16px}
+</style>
+<style>.sc th{font-size:11px;padding:4px 6px}.fr .bb{font-size:13.5px}
+.phs{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin-top:14px}
+.pc img{display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.12))}
+.cap{font-size:12.5px;line-height:1.3;color:#444;margin-top:8px;text-align:center}
+.arr{font-size:30px;color:#F04C54;font-weight:700;margin-top:180px}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.pcard{background:#F5F7F9;border-radius:16px;padding:16px 18px;min-height:200px}
+.pcard .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#F04C54}
+.pcard .big{font-size:32px;font-weight:800;line-height:1.08;margin:8px 0 8px;letter-spacing:-.01em}
+.pcard .tx{font-size:14px;line-height:1.38;color:#333}
+</style><style>
+/* v4 */
+.s .foot{font-size:12.5px;right:130px;bottom:14px;color:#5F6066;line-height:1.35}
+.s .take{font-size:18px;line-height:1.4;padding:13px 20px;margin-bottom:34px}
+.s .take b{color:#FF8A8F}
+.s.res .sc td,.s.res .t1 td,.s.res .tac td{font-size:13.5px;line-height:1.3}
+.s.res .sc th{font-size:12px}
+.s.res .sm,.s.res span.sm{font-size:13px}
+.s.res .take{font-size:16px;margin-bottom:34px}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.bc{background:#F5F7F9;border-radius:16px;padding:24px 24px}
+.bc.r{background:#fdeeed}.bc.g{background:#e9f6ed}
+.bc .lab{font-size:14px;font-weight:700;color:#F04C54;text-transform:uppercase;letter-spacing:.04em}
+.bc .num{font-size:56px;font-weight:800;line-height:1.05;margin:10px 0 10px;letter-spacing:-.01em}
+.bc .tx{font-size:20px;line-height:1.4}
+.bc .src{font-size:14px;color:#777;margin-top:10px;line-height:1.35}
+.leg{display:flex;gap:22px;font-size:16px;color:#555;margin-top:14px;align-items:center}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.fn{display:grid;grid-template-columns:230px 1fr 190px;column-gap:16px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0f0}
+.fn .l{font-size:17px;font-weight:600}
+.fn .bars div{height:17px;border-radius:3px;margin:2px 0;font-size:13px;line-height:17px}
+.fn .bars span{font-size:14px;font-weight:700;margin-left:8px;vertical-align:top;line-height:17px}
+.fn .cv{font-size:16px;color:#555;text-align:right}
+.fn.bad{background:#fdeeed}.fn.bad .l,.fn.bad .cv{color:#b8392f}.fn.bad .cv{font-weight:700}
+.ls{display:grid;grid-template-columns:220px 600px 1fr;column-gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #f0f0f0}
+.ls .l{font-size:17px;font-weight:600}
+.ls .b{height:28px;border-radius:5px;background:#F04C54;display:inline-block;vertical-align:middle}
+.ls .b.gr{background:#a8a8a8}.ls .b.gn{background:#2f9e57}
+.ls .v{font-size:16px;font-weight:700;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.ls .w{font-size:16px;color:#555;line-height:1.3}
+.bl{width:100%;border-collapse:collapse;margin-top:16px}
+.bl td{font-size:19px;padding:15px 10px;border-bottom:1px solid #eee;vertical-align:middle;line-height:1.3}
+.bl th{font-size:13px}
+.bl .n{font-weight:800;color:#F04C54;width:40px}
+.bl .vb{display:inline-block;height:24px;background:#2f9e57;border-radius:3px;vertical-align:middle;margin-right:10px}
+.bl .vv{font-weight:700}
+.more{margin-top:12px;font-size:16px;color:#555;background:#F5F7F9;border-radius:10px;padding:10px 16px}
+.gt{position:relative;margin-top:16px}
+.gt .row{display:grid;grid-template-columns:150px 1fr;align-items:center;height:40px;border-bottom:1px solid #f0f0f0}
+.gt .rl{font-size:16px;font-weight:700;color:#444}
+.gt .tr{position:relative;height:40px}
+.gt .bar{position:absolute;top:7px;height:26px;border-radius:5px;font-size:14px;line-height:26px;padding:0 8px;white-space:nowrap;overflow:hidden;color:#231F20}
+.gt .bud{background:#d6efdd}.gt .tst{background:#dbe7fb}.gt .exp{background:#fbd9d6}.gt .dev{background:#eee;color:#666}.gt .prd{background:#fff0c7}
+.gt .ms{position:absolute;top:9px;width:16px;height:16px;background:#231F20;transform:rotate(45deg);margin-left:-8px}
+.gt .mt{position:absolute;background:#fff;padding:0 3px;z-index:2;font-size:13px;line-height:1.2;color:#231F20;font-weight:600;white-space:nowrap}
+.gt .hdr{display:grid;grid-template-columns:150px 1fr;height:26px}
+.gt .hdr .tr{height:26px}
+.gt .mo{position:absolute;top:0;font-size:14px;font-weight:700;color:#5F6066;text-transform:uppercase;letter-spacing:.04em}
+.gt .vl{position:absolute;top:26px;bottom:0;border-left:1px dashed #ddd}
+.bridge{margin-top:18px;background:#F5F7F9;border-radius:14px;padding:14px 20px;font-size:19px;line-height:1.5}
+.bridge b{font-size:22px}
+.bridge .d{color:#666;font-size:16px}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:18px}
+.cand{border-radius:12px;padding:12px 16px;margin-bottom:10px;background:#F5F7F9;font-size:17px;line-height:1.35}
+.cand.y{background:#e9f6ed}
+.cand b{font-size:18px}
+.cand .c{float:right;font-weight:700;color:#555}
+.phs4{display:flex;align-items:flex-start;justify-content:center;gap:10px;margin-top:12px}
+.phs4 .pc img{display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.12))}
+.phs4 .cap{font-size:14px;line-height:1.3;color:#333;margin-top:8px;text-align:center}
+.m16{display:grid;grid-template-columns:170px 440px 170px 1fr;gap:24px;margin-top:14px;align-items:start}
+.m16 .pc img{display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.12))}
+.m16 .cap,.m17 .cap{font-size:15px;line-height:1.3;color:#333;margin-top:8px;text-align:center}
+.zi{background-repeat:no-repeat;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.zl{font-size:15px;line-height:1.3;margin-bottom:6px;color:#231F20}
+.m16 .flow{font-size:16px;line-height:1.4;color:#333;background:#F5F7F9;border-radius:14px;padding:14px 16px}
+.m17{display:flex;justify-content:center;align-items:flex-start;gap:18px;margin-top:14px}
+.m17 .ph{border-radius:30px 30px 6px 6px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.m17 .arr{font-size:30px;color:#F04C54;font-weight:700;margin-top:160px}
+.phs4 .arr{font-size:28px;color:#F04C54;font-weight:700;margin-top:160px}
+</style>
+
+<style>.bl .vv{font-size:20px;white-space:nowrap}.kpis.big .v{font-size:42px}.kpis.big .kpi{padding:20px 22px}.more{font-size:17px;margin-top:18px}</style>
+<style>/* r3: план + экраны v10 */
+.m10{display:grid;grid-template-columns:1fr 280px 280px;gap:20px;margin-top:14px;align-items:start}
+.pl6{width:100%;border-collapse:collapse}
+.pl6 td{font-size:15px;line-height:1.32;padding:7px 8px;border-bottom:1px solid #eee;vertical-align:top}
+.pl6 td:first-child{font-weight:700;color:#B8323A;width:92px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding-top:9px}
+.ph10{width:280px;height:420px;background-size:280px auto;background-position:0 0;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.m10 .cap,.p40 .cap{font-size:15px;line-height:1.3;color:#231F20;margin-top:6px;text-align:center}
+.p40{display:grid;grid-template-columns:280px 280px 280px 1fr;gap:20px;margin-top:14px;align-items:start}
+.p40 .ph10{height:370px}
+.p40 .flow{font-size:15px;line-height:1.4;color:#333;background:#F5F7F9;border-radius:14px;padding:14px 16px}
+</style>
+<link rel="stylesheet" href="../assets/brand.css"><style>html,body{margin:0!important;background:#fff!important;overflow:hidden}.s{margin:0!important;transform-origin:0 0}</style>
+<script>
+(function(){function show(){var k=parseInt((location.hash||'#1').slice(1))||1;var ss=document.querySelectorAll('.s');
+ss.forEach(function(s,i){s.style.display=(i==k-1)?'':'none'});var s=ss[k-1];if(!s)return;
+var sc=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='scale('+sc+')';}
+addEventListener('hashchange',show);addEventListener('resize',show);addEventListener('DOMContentLoaded',show);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+var m=h.match(/^https:\/\/slide\.invalid\/(\d+)/);if(m){e.preventDefault();parent.postMessage({go:+m[1]},'*');return;}
+if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener';}});})();
+</script></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg5g" x1="0" x2="1"><stop offset="0" stop-color="#F04C54"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+<symbol id="mk5" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="url(#lg5g)"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="url(#lg5g)" opacity=".85"/></symbol>
+<symbol id="mk5w" viewBox="0 0 26 22"><path d="M0 0h4a11 11 0 0 1 0 22H0z" fill="#fff"/><path d="M10 0h4a11 11 0 0 1 0 22h-4a11 11 0 0 0 0-22z" fill="#fff" opacity=".8"/></symbol></defs></svg>
+<section class="s "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 2 · QUESTION 3 · CHOICE</div>
+<h1>Two tests: pre-entry loss and own base</h1>
+<div class="sel" style="margin-top:24px">
+<div>
+<h3 style="font-size:17px;margin-bottom:12px">Where Salmon loses paid budget, ₱ per month</h3>
+<div class="ls" style="grid-template-columns:150px 1fr;padding:16px 0"><div class="l">Before sign-up</div><div><span class="b" style="width:220px"></span><span class="v">≈₱360k: Exp. 1</span></div></div>
+<div class="ls" style="grid-template-columns:150px 1fr;padding:16px 0"><div class="l">At KYC</div><div><span class="b gr" style="width:128px"></span><span class="v">≈₱210k: backlog</span></div></div>
+<div class="ls" style="grid-template-columns:150px 1fr;padding:16px 0"><div class="l">Rejected</div><div><span class="b gr" style="width:73px"></span><span class="v">≈₱120k</span></div></div>
+<div class="ls" style="grid-template-columns:150px 1fr;padding:16px 0"><div class="l">Other</div><div><span class="b gr" style="width:40px"></span><span class="v">≈₱64k</span></div></div>
+</div>
+<div>
+<h3 style="font-size:17px;margin-bottom:12px">Why these and not others</h3>
+<div class="cand y"><span class="c">cost ₱80k</span><b>Exp. 1: qualify check before store</b><br>before install, on the costliest loss</div>
+<div class="cand y"><span class="c">cost ₱150k</span><b>Exp. 2: offer to own installment base</b><br>#1 in backlog, ≈₱744k</div>
+<div class="cand"><span class="c">#11</span><b>Later: one-pass KYC</b><br>valuable answer; I run it after Exp. 2</div>
+<div class="cand"><span class="c">cost ₱720k</span><b>Not taking: ambassadors</b><br>awaiting answer on stores</div>
+</div>
+</div>
+<div class="take">Exp. 1 meets the “before install” requirement: on Go, the landing page goes on all web entry points. <b>Exp. 2 is the highest value in the backlog</b> with a clean holdout; answer ≈Feb 25, within the quarter</div>
+<div class="foot">Losses: Conversions data × Cost data, Mar–Jul (slide 21). Value: over 6 months at 1.9% with channel risk and 0.33 probability (<a href="https://slide.invalid/25">slide 25</a>); Exp. 2 at the low end of the base assumption (slide 22). <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T2 Losses”, “T2 All ideas”.</div>
+</section>
+
+<section class="s "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 2 · QUESTION 3 · EXPERIMENT 1 (BEFORE INSTALL) · PLAN AND SCREENS</div>
+<h1>Exp. 1 checks the customer before install</h1>
+<div class="m10">
+<table class="pl6">
+<tr><td>Goal</td><td>More active lines from the same clicks: 28% abandon applications for fear of rejection (TransUnion, PH market; not measured at Salmon)</td></tr>
+<tr><td>Metrics</td><td><b>Primary:</b> activated per click, now 2.5%. <b>Leading:</b> approved per click. <b>Guardrails:</b> worst risk grades, FPD</td></tr>
+<tr><td>Design</td><td>50/50 by click_id (click tag): A goes straight to the store, B to a web check. Android traffic from Meta and Google PMax (Mylene, Jerome); iOS after the test. Copy in Taglish, like Skyro, Home Credit and GCash; legal lines in English</td></tr>
+<tr><td>Sample</td><td>29k clicks per group at <span style="white-space:nowrap">≈520–560</span> clicks per day: <span style="white-space:nowrap">≈105–113</span> days from Dec 14, final by ≈Apr 20. No decision within the quarter: on Feb 22 I stop at an effect of +21% or more, or on a guardrail breach</td></tr>
+<tr><td>Lift</td><td>+15% (corridor −10…+25%, my estimate): ≈60 activations per month after rollout</td></tr>
+<tr><td>Risks</td><td>Extra step, click-to-install matching, gamed answers, novelty, regulator. The check is optional, no “pre-approved”</td></tr>
+</table>
+<div class="pc"><div class="ph10 z" style="background-image:url(img_v11/01_eksp1_reklama_A_i_B.png);background-position:0 -150px"></div><div class="cap"><b>Ads A and B:</b> lender, SEC and complaint channels</div><div class="zm">“Salmon Finance, Inc. · SEC Reg. No. CS201916698 · CA No. 1241 · Registered with and regulated by the SEC · Concerns: service@salmon.ph”</div></div>
+<div class="pc"><div class="ph10 z" style="background-image:url(img_v11/02_eksp1_B_lending.png);background-position:0 -118px"></div><div class="cap"><b>Landing page B:</b> two unticked boxes, rates and EIR</div><div class="zm">☐ “Pumapayag akong gamitin ang sagot ko para sa pre-screening”. Without the tick, the “Alamin ngayon →” button is disabled</div></div>
+</div>
+<div class="take"><b>Those who don't qualify learn it on the web, not after KYC in the app</b></div>
+<div class="foot">Candidate's concept; photos are AI, not Salmon material. EIR = effective annual rate. Answers are not sent to ad pixels. Plan: slides 32, 34; screens: prototype (slide 51).</div>
+</section>
+
+<section class="s res "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 2 · DETAILS · EXPERIMENT 1 (BEFORE INSTALL) · PLAN</div>
+<h1>Exp. 1 needs 113 days for +15%</h1>
+<div class="pl" style="margin-top:16px"><div class="pcard"><div class="lab">Goal</div><div class="big">More lines<br>from the same click</div><div class="tx">28% abandon applications for fear of rejection (TransUnion). Second hypothesis: an early check screens out those who surely won't pass: no ID, under 21, or no job with income under ₱15,000. On Go: entry for all web campaigns; on iOS only the App Store message, the check stays in the app</div></div><div class="pcard"><div class="lab">Metrics</div><div class="big">2.5%</div><div class="tx">activated per click — <b>primary</b>. <b>Leading:</b> approved per click (3.2%). <b>Guardrails:</b> worst risk grades at most +2&nbsp;pp; FPD is a signal, stop at rollout</div></div><div class="pcard"><div class="lab">Design</div><div class="big">50 / 50</div><div class="tx">one web campaign and creative; a redirector splits by click_id: A to the store, B to the check. Daily I check the 50/50 split (SRM)</div></div><div class="pcard"><div class="lab">Sample</div><div class="big">29k</div><div class="tx">clicks per group, effect ≥15% (α 5%, power 80%). ≈520 clicks per day, <b><span style="white-space:nowrap">≈105–113</span> days from Dec 14</b>. Day 56: early Go at ≈+21% or stop</div></div><div class="pcard"><div class="lab">Expected lift</div><div class="big">+15%</div><div class="tx">corridor −10…+25% (my estimate). After rollout ≈60 activations per month. Over 6 months −₱56k.</div></div><div class="pcard"><div class="lab">Risks and what I do</div><div class="big">4 risks</div><div class="tx"><b>Extra step:</b> the check is optional.<br><b>Click-to-install match:</b> checked in week 1.<br><b>Gamed answers:</b> scoring unchanged.<br><b>Novelty:</b> I compare the 1st and 2nd half of enrollment.<br><b>Regulator:</b> no “pre-approved”</div></div></div>
+<div class="take">Within the quarter I expect an early signal, not a Go: <b>approved per click and quality in group B</b>. Final ≈Apr 20, with 14 days to mature</div>
+<div class="foot">Task data, Mar–Aug: Meta Android after the −16% cut (× 0.84) + Google PMax, excl. brand; PMax is all OS. 113 days uses Mar–Aug average clicks; on Jul–Aug clicks (≈560 per day) it is ≈105. No iOS: without IDFA, clicks can't be matched. Clicks are smoothed (slide 49): in week 1 I count them in the redirector and recompute the timeline. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T2 Sample size”, “T2 Experiments”.</div>
+</section>
+
+<section class="s "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k">TASK 2 · QUESTION 3 · EXPERIMENT 2 (OWN BASE) · PLAN AND SCREENS</div>
+<h1>Exp. 2 offers a line to own base</h1>
+<div class="m10">
+<table class="pl6">
+<tr><td>Goal</td><td>≈+1,000 activations per month from the installment base above the general offer; ads almost free</td></tr>
+<tr><td>Metrics</td><td><b>Primary:</b> lines opened per customer in 30 days, B vs holdout. <b>Leading:</b> clicks, applications. <b>Guardrails:</b> FPD no worse than organic +1&nbsp;pp, installment delinquency +0.5&nbsp;pp, unsubscribes ≤0.5%</td></tr>
+<tr><td>Design</td><td>By customer ID: 90% offer, 10% holdout. 3 touches in 14 days: push, SMS, banner</td></tr>
+<tr><td>Sample</td><td>Wave 1 = 20% of base: ≈32k and ≈3.6k detect +0.5&nbsp;pp. Start Jan 19, decision ≈Feb 25</td></tr>
+<tr><td>Lift</td><td>≈+3&nbsp;pp over the general offer: assumption from slide 22</td></tr>
+<tr><td>Risks</td><td>Base size: question for the company. Over-indebtedness: risk filter. Data Privacy Act: marketing consent or legitimate interest, unsubscribe in every message</td></tr>
+</table>
+<div class="pc"><div class="ph10 z" style="background-image:url(img_v15/07_eksp2_B_oferta.png)"></div><div class="cap"><b>In-app offer:</b> no “pre-approved”, no amount</div><div class="zm">“Puwede ka nang mag-apply sa Salmon Credit Line” · “Subject to approval”</div></div>
+<div class="pc"><div class="ph10 z" style="background-image:url(img_v15/08_eksp2_B_zayavka.png)"></div><div class="cap"><b>Application prefilled</b> from the installment profile</div><div class="zm">“Tingnan ang detalye mo” · CIC check consent: unticked box</div></div>
+</div>
+<div class="take">Group B gets the offer and a ready application; <b>the holdout sees the usual banner</b>: this shows the clean lift from the offer</div>
+<div class="foot">Candidate's concept, not Salmon material. Base size and general-offer take-up are assumptions (slide 3), to be checked in the first 2 weeks. Detailed plan: slides 33–34; all screens in the prototype (slide 51).</div>
+</section>
+
+<section class="s res "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 2 · DETAILS · EXPERIMENT 2 (OWN BASE) · PLAN</div>
+<h1>Exp. 2 answers within the quarter</h1>
+<div class="pl" style="margin-top:16px"><div class="pcard"><div class="lab">Goal</div><div class="big">≈+1,000<br>per month</div><div class="tx">activations from the own installment base above the general offer. Customers already passed KYC and pay Salmon on time</div></div><div class="pcard"><div class="lab">Metrics</div><div class="big">30 days</div><div class="tx">lines opened per customer in 30 days, B vs holdout — <b>primary</b> (everyone assigned the offer). <b>Leading:</b> clicks, applications. <b>Guardrails:</b> FPD, installment delinquency, unsubscribes and complaints</div></div><div class="pcard"><div class="lab">Design</div><div class="big">90 / 10</div><div class="tx">by customer ID, strata: store category and purchase month. Eligible: ≥1 on-time payment, no delinquency, no line, consent or legitimate interest. No overlap with Exp. 1: it uses new clicks</div></div><div class="pcard"><div class="lab">Sample</div><div class="big">≈36k</div><div class="tx">wave 1 = 20% of base (≈180k, assumption). ≈32k in B and ≈3.6k in holdout detect +0.5&nbsp;pp (1% → 1.5%). 30 days + 7 to mature → decision ≈Feb 25, wave 2 from Mar 2</div></div><div class="pcard"><div class="lab">Expected lift</div><div class="big">+3&nbsp;pp</div><div class="tx">≈30–60k purchases per month × 3% (slide 22 assumption) ≈ +900–1,800; I use +1,000. The Go threshold is 6× lower: ample power margin. Value ≈₱744k over 6 months.</div></div><div class="pcard"><div class="lab">Risks and what I do</div><div class="big">4 risks</div><div class="tx"><b>Base size:</b> ask the company; I widen the wave.<br><b>Would take it anyway:</b> hence the holdout.<br><b>Over-indebtedness:</b> risk filter, no delinquency.<br><b>Data Privacy Act:</b> consent or legitimate interest, unsubscribe, ≤3 touches</div></div></div>
+<div class="take">The holdout answers the key question: <b>how many lines the base opens on its own vs due to the offer</b></div>
+<div class="foot">MDE (minimum detectable effect): α 5%, power 80%; general-offer take-up of 1% in 30 days is an assumption, measured in the holdout. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheets “T2 Sample size”, “T2 All ideas”.</div>
+</section>
+
+<section class="s res r2big "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 2 · DETAILS · QUESTION 3 · DECISION RULES</div>
+<h1>Decision rules are set before launch</h1>
+<table class="sc" style="margin-top:12px">
+<tr><th style="width:175px"></th><th>Exp. 1: check before install</th><th>Exp. 2: offer to own base</th></tr>
+<tr class="hl"><td>Go: roll out</td><td>Lower bound of lift in activated per click above zero, guardrails OK. Early Go on day 56 at ≈+21%</td><td>Lower bound of lift above zero and lift ≥ +0.5&nbsp;pp, guardrails OK: full base, permanent 10% holdout</td></tr>
+<tr><td>Iterate: rework</td><td>Estimate above zero but below 15%: change copy and number of questions</td><td>Lift above zero but under +0.5&nbsp;pp: change copy, channel, limit display</td></tr>
+<tr class="lo"><td>Kill: close</td><td>Estimate ≤ 0, guardrail breached or worse approval in B; FPD: stop at rollout</td><td>Lift ≤ 0 or guardrail breached: FPD, delinquency, complaints</td></tr>
+<tr><td>When</td><td>Enrollment from Dec 14. Reads: 56 + 14 days → ≈Feb 22; 113 + 14 days → ≈Apr 20</td><td>Wave 1: Jan 19; decision ≈Feb 25; wave 2 from Mar 2</td></tr>
+<tr><td>If traffic is lower</td><td>I keep the 15% threshold and extend enrollment</td><td>I widen wave 1 to 40% of base, threshold unchanged</td></tr>
+<tr><td>Overlap</td><td colspan="2">No overlap: Exp. 1 is new clicks, Exp. 2 the own base (excluded from retargeting)</td></tr>
+</table>
+<div class="kpis" style="margin-top:12px">
+<div class="kpi"><div class="v" style="font-size:26px">₱80k + ₱150k</div><div class="t" style="font-size:14px">Cost: page and click_id matching; CRM flow, SMS and tracking. No media beyond plan</div></div>
+<div class="kpi"><div class="v" style="font-size:26px">−₱56k / ≈₱744k</div><div class="t" style="font-size:14px">Value over 6 months at 1.9% and 0.33 probability; I run Exp. 1 for the answer</div></div>
+<div class="kpi green"><div class="v" style="font-size:26px">March / April</div><div class="t" style="font-size:14px">Rollout with auto-stop: FPD 1&nbsp;pp worse than control → rollback</div></div>
+</div>
+<div class="take"><b>Go, Iterate and Kill thresholds are fixed before the first read</b>: the conclusion can't be fitted to the result</div>
+<div class="foot">Exp. 1: O'Brien–Fleming boundary for two reads: z = 2.80 at half the sample and 1.98 at the end. <a href="https://docs.google.com/spreadsheets/d/10jojMhbptmfwchdn30-oAkXlYbtQQ_gMPUG9J4uwCuc/edit?usp=sharing">Spreadsheet</a>, sheet “T2 Experiments”.</div>
+</section>
+
+<section class="s res "><div class="lg5"><svg><use href="#mk5"/></svg>Salmon</div>
+<div class="k kr">TASK 2 · DETAILS · QUESTION 3 · SHOW, DON'T DESCRIBE</div>
+<h1>Click through both tests in the prototype</h1>
+<div class="sub">Opens in a browser. Next to the phone: an A/B group switch and an analytics event panel</div>
+<div class="p40">
+<div class="pc"><div class="ph10" style="background-image:url(img_v11/03_eksp1_B_vopros_1.png)"></div><div class="cap"><b>Exp. 1, B:</b> 4 tap questions before the store</div><div class="zm">“Ano ang trabaho mo?” · question 1 of 4</div></div>
+<div class="pc"><div class="ph10" style="background-image:url(img_v11/04_eksp1_B_rezultat_da.png)"></div><div class="cap"><b>Exp. 1, B:</b> “can apply” is not approval</div><div class="zm">“Puwede kang mag-apply. Hindi pa ito approval”</div></div>
+<div class="pc"><div class="ph10" style="background-image:url(img_v15/09_eksp2_B_push.png)"></div><div class="cap"><b>Exp. 2, B:</b> neutral push, no amount</div><div class="zm">“May bago para sa'yo sa Salmon app” · then the offer and a ready application</div></div>
+<div class="flow"><b>Also in the prototype:</b><br>group A of both tests;<br>“not yet” paths with a reason;<br>rates and EIR bottom sheet;<br>Exp. 2 holdout with the usual banner;<br>one-tap offer unsubscribe</div>
+</div>
+<div class="take">I show the tests <b>as screens, not descriptions</b>; link on slide 51</div>
+<div class="foot">I built the screens with AI in the style of <a href="https://salmon.ph">salmon.ph</a>; this is a draft, not Salmon material. Pre-scoring in the prototype is an illustrative rule (no ID, under 21, no job and income → “not yet”), not Salmon's model.</div>
+</section>
+
+</body></html>
